@@ -1,0 +1,8378 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #d7d9d4;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: -18px;
+  background-image: url("assets/lockscreen-reference.jpg");
+  background-position: center;
+  background-size: cover;
+  content: "";
+  filter: blur(16px);
+  transform: scale(1.04);
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.phone {
+  position: relative;
+  width: min(100vw, 430px);
+  height: min(100dvh, 932px);
+  overflow: hidden;
+  background: #172b30;
+  container-type: size;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  background-color: #24434a;
+  background-image: url("assets/lockscreen-wallpaper.jpg");
+  background-position: 25% center;
+  background-size: cover;
+  isolation: isolate;
+}
+
+.lock-screen {
+  touch-action: none;
+}
+
+.screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgb(9 24 31 / 12%);
+  content: "";
+}
+
+.screen::after {
+  position: absolute;
+  z-index: 2;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  width: 104px;
+  height: 30px;
+  border-radius: 20px;
+  background: #050505;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.is-hidden {
+  display: none;
+}
+
+.status-bar {
+  position: absolute;
+  z-index: 1;
+  top: max(14px, env(safe-area-inset-top));
+  right: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.status-icons svg {
+  display: block;
+  height: 12px;
+  fill: #fff;
+  stroke: #fff;
+}
+
+.signal-icon {
+  width: 14px;
+}
+
+.wifi-icon {
+  width: 16px;
+  fill: none !important;
+  stroke-linecap: round;
+  stroke-width: 1.8px;
+}
+
+.battery-icon {
+  width: 21px;
+  fill: none !important;
+  stroke-width: 1.4px;
+}
+
+.battery-icon .battery-charge {
+  fill: #fff;
+  stroke: none;
+}
+
+.lock-clock {
+  position: absolute;
+  top: 16%;
+  right: 0;
+  left: 0;
+  text-align: center;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 18%);
+}
+
+.lock-clock p {
+  margin: 0 0 2px;
+  font-size: clamp(15px, 4.5cqw, 18px);
+}
+
+.lock-clock time {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  font-size: clamp(115px, 72cqw, 250px);
+  font-variant-numeric: lining-nums;
+  font-weight: 200;
+  letter-spacing: -0.08em;
+  line-height: 0.88;
+}
+
+.lock-clock time span {
+  display: inline-block;
+  transform: translateX(-2.5cqw) scaleX(0.68);
+}
+
+.swipe-prompt {
+  position: absolute;
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  transform: translateX(-50%);
+  text-shadow: 0 1px 5px rgb(0 0 0 / 65%);
+  touch-action: none;
+}
+
+.swipe-indicator {
+  width: 10px;
+  height: 10px;
+  border-top: 1.5px solid #fff;
+  border-left: 1.5px solid #fff;
+  transform: rotate(45deg);
+}
+
+.lock-shortcuts {
+  position: absolute;
+  right: 32px;
+  bottom: max(54px, calc(env(safe-area-inset-bottom) + 43px));
+  left: 32px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.shortcut {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 17%);
+}
+
+.shortcut svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7px;
+}
+
+.home-indicator {
+  position: absolute;
+  z-index: 3;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: 50%;
+  width: 108px;
+  height: 4px;
+  border-radius: 10px;
+  background: #fff;
+  transform: translateX(-50%);
+}
+
+.passcode-screen::before {
+  background: rgb(13 23 37 / 49%);
+  backdrop-filter: blur(1px);
+}
+
+.passcode-content {
+  position: absolute;
+  top: 17.5%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.passcode-content h1 {
+  margin: 0;
+  font-size: clamp(13px, 5cqw, 24px);
+  font-weight: 500;
+}
+
+.passcode-hint {
+  margin: 3px 0 5cqh;
+  font-size: clamp(11px, 4cqw, 16px);
+}
+
+.passcode-dots {
+  display: flex;
+  gap: clamp(18px, 8.5cqw, 34px);
+}
+
+.passcode-dots span {
+  width: clamp(8px, 3.2cqw, 13px);
+  height: clamp(8px, 3.2cqw, 13px);
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.passcode-dots span.is-filled {
+  background: #fff;
+}
+
+.unlock-error {
+  position: absolute;
+  top: 105px;
+  height: 20px;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  text-shadow: 0 1px 4px #000;
+}
+
+.keypad {
+  width: min(76cqw, 350px);
+  margin-top: clamp(30px, 8cqh, 72px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  gap: clamp(8px, 2cqh, 16px) 9px;
+}
+
+.keypad button {
+  display: flex;
+  width: clamp(48px, 20.5cqw, 90px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+  font-size: clamp(18px, 8.5cqw, 34px);
+  font-weight: 300;
+  cursor: pointer;
+  user-select: none;
+}
+
+.keypad button:active {
+  background: rgb(255 255 255 / 42%);
+}
+
+.keypad small {
+  margin-top: -1px;
+  font-size: clamp(6px, 2.5cqw, 10px);
+  font-weight: 600;
+  letter-spacing: 1.1cqw;
+}
+
+.keypad .keypad-spacer {
+  width: clamp(48px, 20.5cqw, 90px);
+}
+
+.keypad .delete-key {
+  border-color: transparent;
+  background: transparent;
+  font-size: clamp(13px, 4cqw, 15px);
+}
+
+.cancel-button {
+  position: absolute;
+  right: 16%;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 8px));
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: clamp(11px, 4cqw, 16px);
+  cursor: pointer;
+}
+
+.emergency-label {
+  position: absolute;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 8px));
+  left: 16%;
+  color: #fff;
+  font-size: clamp(11px, 4cqw, 16px);
+}
+
+.home-screen::before {
+  background: rgb(14 35 40 / 10%);
+}
+
+.home-content {
+  position: absolute;
+  inset: 0;
+}
+
+.app-grid {
+  position: absolute;
+  top: max(66px, calc(env(safe-area-inset-top) + 52px));
+  right: 15px;
+  left: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  gap: clamp(12px, 2.2cqh, 20px) 2px;
+}
+
+.app-icon {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: default;
+}
+
+.app-icon:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: #fff;
+}
+
+.app-tile {
+  display: grid;
+  width: clamp(54px, 16cqw, 70px);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 22%;
+}
+
+.app-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-label {
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(10px, 3.1cqw, 13px);
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+}
+
+.home-page-dots {
+  position: absolute;
+  bottom: max(148px, calc(env(safe-area-inset-bottom) + 140px));
+  left: 50%;
+  display: flex;
+  gap: 7px;
+  transform: translateX(-50%);
+}
+
+.home-page-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 55%);
+}
+
+.home-page-dots .is-current {
+  background: #fff;
+}
+
+.home-search {
+  position: absolute;
+  bottom: max(110px, calc(env(safe-area-inset-bottom) + 102px));
+  left: 50%;
+  display: flex;
+  width: 92px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 20%);
+  color: #fff;
+  font-size: 11px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
+  transform: translateX(-50%);
+}
+
+.home-search svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8px;
+}
+
+.home-dock {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 20px));
+  left: 12px;
+  display: grid;
+  height: 82px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 28px;
+  background: rgb(255 255 255 / 23%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dock-icon .app-tile {
+  width: clamp(52px, 15cqw, 64px);
+}
+#phoneApp .app-tile {
+  width: clamp(52px, 15cqw, 64px);
+}
+#phoneApp .app-tile img {
+  transform: scale(1.16);
+}
+
+.dock-icon .app-label {
+  display: none;
+}
+
+.app-icon[data-app="photos"] {
+  cursor: pointer;
+}
+
+.app-icon[data-app="weather"] {
+  cursor: pointer;
+}
+
+.weather-screen {
+  background-color: #3e81b6;
+  background-image:
+    linear-gradient(180deg, rgb(0 17 42 / 20%), rgb(0 24 55 / 11%)),
+    url("assets/weather-background.jpg");
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  text-shadow: 0 1px 5px rgb(0 20 48 / 25%);
+}
+
+.weather-screen::before,
+.weather-screen::after {
+  display: none;
+}
+
+.weather-topline {
+  position: absolute;
+  z-index: 1;
+  top: max(24px, calc(env(safe-area-inset-top) + 10px));
+  right: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: clamp(17px, 5cqw, 21px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.weather-heart {
+  position: absolute;
+  top: max(82px, calc(env(safe-area-inset-top) + 70px));
+  left: 50%;
+  width: 42px;
+  height: 39px;
+  fill: #ffe8f0;
+  transform: translateX(-50%);
+}
+
+.weather-summary {
+  position: absolute;
+  top: 23%;
+  left: 50%;
+  width: calc(100% - 32px);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.weather-summary h1 {
+  margin: 0;
+  font-size: clamp(28px, 8cqw, 36px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.weather-summary p {
+  margin: 12px 0 0;
+  color: rgb(255 255 255 / 88%);
+  width: 100%;
+  font-size: clamp(13px, 3.8cqw, 16px);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  transform: translateX(4px);
+}
+
+.weather-sun {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 28px auto 0;
+  fill: #ffd91a;
+  stroke: #ffd91a;
+  stroke-linecap: round;
+  stroke-width: 4px;
+}
+
+.weather-sun path {
+  fill: none;
+}
+
+.weather-screen .home-indicator {
+  background: rgb(255 255 255 / 90%);
+  touch-action: none;
+}
+
+.weather-screen .home-indicator::before {
+  position: absolute;
+  inset: -20px -24px;
+  content: "";
+}
+
+.photo-library-screen,
+.photo-viewer-screen {
+  background-color: #fff;
+  background-image: none;
+  color: #1c1c1e;
+}
+
+.photo-library-screen::before,
+.photo-viewer-screen::before {
+  background: transparent;
+}
+
+.light-status-bar {
+  color: #161616;
+  text-shadow: none;
+}
+
+.light-status-bar .status-icons svg {
+  fill: #161616;
+  stroke: #161616;
+}
+
+.light-status-bar .wifi-icon,
+.light-status-bar .battery-icon {
+  fill: none !important;
+}
+
+.light-status-bar .battery-icon .battery-charge {
+  fill: #161616;
+}
+
+.photos-time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.moon-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.photo-library-screen .home-indicator,
+.photo-viewer-screen .home-indicator {
+  background: #171717;
+  touch-action: none;
+}
+
+.photo-library-screen .home-indicator::before,
+.photo-viewer-screen .home-indicator::before {
+  position: absolute;
+  inset: -20px -24px;
+  content: "";
+}
+
+.photos-header {
+  position: absolute;
+  z-index: 1;
+  top: max(58px, calc(env(safe-area-inset-top) + 48px));
+  right: 20px;
+  left: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.photos-header-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.photos-header-copy h1 {
+  margin: 0;
+  font-size: clamp(30px, 8cqw, 36px);
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1.05;
+}
+
+.photos-header-copy p {
+  margin: 5px 0 0;
+  color: #737378;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.photos-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.photos-view-control,
+.photos-select-control {
+  display: grid;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  background: #f2f2f7;
+  color: #1687d9;
+  opacity: 1;
+}
+
+.photos-view-control {
+  width: 34px;
+  border-radius: 50%;
+}
+
+.photos-view-control svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8px;
+}
+
+.photos-select-control {
+  padding: 0 12px;
+  border-radius: 18px;
+  font-size: 13px;
+}
+
+.photo-grid {
+  position: absolute;
+  top: max(145px, calc(env(safe-area-inset-top) + 136px));
+  right: 0;
+  bottom: max(104px, calc(env(safe-area-inset-bottom) + 98px));
+  left: 0;
+  display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.photo-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-grid-item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #f1f1f1;
+  cursor: pointer;
+}
+
+.photo-grid-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photos-tabbar {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.photos-tabs {
+  display: flex;
+  width: min(250px, calc(100% - 72px));
+  height: 58px;
+  align-items: center;
+  justify-content: space-around;
+  padding: 4px;
+  border-radius: 25px;
+  background: #f2f2f7;
+}
+
+.photos-tab {
+  display: flex;
+  width: 50%;
+  height: 50px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #77777c;
+  font-size: 10px;
+  opacity: 1;
+}
+
+.photos-tab svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6px;
+}
+
+.photos-tab-active {
+  color: #1687d9;
+}
+
+.photos-search {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f2f7;
+  color: #303034;
+  opacity: 1;
+}
+
+.photos-search svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8px;
+}
+
+.photo-viewer-header {
+  position: absolute;
+  z-index: 1;
+  top: max(48px, calc(env(safe-area-inset-top) + 40px));
+  right: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.viewer-icon-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f2f7;
+  color: #2b89b1;
+  opacity: 1;
+}
+
+.viewer-icon-button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.viewer-icon-button:disabled {
+  color: #85858b;
+}
+
+.photo-viewer-media {
+  position: absolute;
+  top: max(96px, calc(env(safe-area-inset-top) + 88px));
+  right: 0;
+  bottom: max(102px, calc(env(safe-area-inset-bottom) + 94px));
+  left: 0;
+  overflow: hidden;
+  background: #090909;
+  touch-action: none;
+}
+
+.photo-viewer-media > #viewerImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer-filmstrip {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  display: flex;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgb(0 0 0 / 44%);
+}
+
+.viewer-filmstrip img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #fff;
+  object-fit: cover;
+}
+
+.photo-viewer-toolbar {
+  position: absolute;
+  right: 20px;
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 18px));
+  left: 20px;
+  display: flex;
+  height: 48px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.photo-viewer-toolbar button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2589ac;
+  opacity: 1;
+}
+
+.photo-viewer-toolbar svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65px;
+}
+
+.notes-screen {
+  background-color: #09090d;
+  background-image: none;
+  color: #f5f5f7;
+}
+
+.notes-screen::before {
+  background: transparent;
+}
+
+.notes-screen .home-indicator {
+  background: #fff;
+}
+
+.notes-detail-screen {
+  background-color: #000;
+  background-image: none;
+  color: #f5f5f7;
+}
+
+.notes-detail-screen::before {
+  background: transparent;
+}
+
+.notes-detail-screen .home-indicator {
+  background: #fff;
+}
+
+.notes-header {
+  position: absolute;
+  z-index: 1;
+  top: max(56px, calc(env(safe-area-inset-top) + 48px));
+  right: 16px;
+  left: 16px;
+  display: grid;
+  height: 42px;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+}
+
+.notes-back-button,
+.notes-more-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 8%);
+  color: #f5f5f7;
+  opacity: 1;
+}
+
+.notes-back-button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.notes-more-button svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+
+.notes-header-copy {
+  min-width: 0;
+  text-align: center;
+}
+
+.notes-header-copy h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.notes-header-copy p {
+  margin: 3px 0 0;
+  color: #96969f;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.notes-content {
+  position: absolute;
+  top: max(126px, calc(env(safe-area-inset-top) + 116px));
+  right: 15px;
+  bottom: max(98px, calc(env(safe-area-inset-bottom) + 90px));
+  left: 15px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 12px;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.notes-content::-webkit-scrollbar {
+  display: none;
+}
+
+.notes-group + .notes-group {
+  margin-top: 21px;
+}
+
+.notes-group h2 {
+  margin: 0 0 9px 3px;
+  color: #f5f5f7;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.notes-card {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 19px;
+  background: #1a1a21;
+}
+
+.note-row {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px 11px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.note-row + .note-row {
+  border-top: 1px solid rgb(255 255 255 / 11%);
+}
+
+.note-row h3 {
+  overflow: hidden;
+  margin: 0;
+  color: #f4f4f6;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-row p {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+  overflow: hidden;
+  margin: 2px 0 0;
+  color: #a4a4ad;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.note-row time {
+  flex: 0 0 auto;
+}
+
+.note-row p span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notes-bottom-bar {
+  position: absolute;
+  z-index: 1;
+  right: 17px;
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  left: 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notes-search-button {
+  display: flex;
+  min-width: 0;
+  height: 56px;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 0 17px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 30px;
+  background: #1b1b22;
+  color: #a5a5ae;
+  font-size: 15px;
+  text-align: left;
+  opacity: 1;
+}
+
+.notes-search-button svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.9px;
+}
+
+.notes-compose-button {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 50%;
+  background: #1b1b22;
+  color: #f5f5f7;
+  opacity: 1;
+}
+
+.notes-compose-button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.notes-delete-overlay {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 48%);
+  backdrop-filter: blur(8px);
+}
+
+.notes-delete-overlay.is-hidden {
+  display: none;
+}
+
+.notes-delete-dialog {
+  width: min(100%, 300px);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 20px;
+  background: #232329;
+  color: #f5f5f7;
+  text-align: center;
+}
+
+.notes-delete-dialog h2 {
+  margin: 20px 16px 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.notes-delete-dialog p {
+  overflow: hidden;
+  margin: 0 16px 18px;
+  color: #a5a5ae;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notes-delete-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.notes-delete-actions button {
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  color: #f5f5f7;
+  font: inherit;
+}
+
+.notes-delete-actions button + button {
+  border-left: 1px solid rgb(255 255 255 / 10%);
+  color: #ff6961;
+}
+
+.notes-detail-header {
+  position: absolute;
+  z-index: 1;
+  top: max(56px, calc(env(safe-area-inset-top) + 48px));
+  right: 16px;
+  left: 16px;
+  display: flex;
+  height: 42px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notes-detail-back,
+.notes-detail-actions button,
+.notes-detail-compose {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 12%);
+  color: #f5f5f7;
+  opacity: 1;
+}
+
+.notes-detail-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.notes-detail-back svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.notes-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notes-detail-share-group {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.notes-detail-share-group button {
+  width: 46px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+}
+
+.notes-detail-undo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.notes-detail-screen:not(.is-editing) .notes-detail-undo {
+  display: none;
+}
+
+.notes-detail-undo svg,
+.notes-detail-share-group svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.notes-detail-content {
+  position: absolute;
+  top: max(120px, calc(env(safe-area-inset-top) + 112px));
+  right: 17px;
+  bottom: max(102px, calc(env(safe-area-inset-bottom) + 94px));
+  left: 17px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.notes-detail-content::-webkit-scrollbar {
+  display: none;
+}
+
+.notes-detail-content h1,
+.notes-detail-content p,
+.notes-editor {
+  margin: 0 0 24px;
+  color: #e6e6e8;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.notes-detail-content h1 {
+  font-size: 17px;
+}
+
+.notes-detail-content p {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.notes-editor {
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.notes-detail-screen.is-editing .notes-detail-content h1,
+.notes-detail-screen.is-editing .notes-detail-content p {
+  display: none;
+}
+
+.notes-detail-screen.is-editing .notes-editor {
+  display: block;
+}
+
+.notes-detail-screen.is-editing .notes-editor:focus {
+  outline: 0;
+}
+
+.notes-detail-toolbar {
+  position: absolute;
+  z-index: 1;
+  right: 26px;
+  bottom: max(26px, calc(env(safe-area-inset-bottom) + 20px));
+  left: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notes-detail-tools {
+  display: flex;
+  height: 46px;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.notes-detail-tools button {
+  display: grid;
+  width: 30px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f5f5f7;
+  opacity: 1;
+}
+
+.notes-detail-tools svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.notes-detail-compose {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.notes-detail-compose svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+@media (max-height: 700px) {
+  .app-grid {
+    top: max(58px, calc(env(safe-area-inset-top) + 44px));
+    gap: 10px 2px;
+  }
+
+  .app-tile {
+    width: clamp(50px, 14cqw, 60px);
+  }
+}
+
+.is-shaking {
+  animation: shake 320ms ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-9px); }
+  40%, 80% { transform: translateX(9px); }
+}
+
+@media (min-width: 600px) {
+  .phone {
+    width: min(430px, 44dvh);
+    height: min(92dvh, 900px);
+    border: 2px solid #8a908e;
+    border-radius: 60px;
+    padding: 8px;
+    background: #171a1b;
+    box-shadow: 0 20px 55px rgb(0 0 0 / 25%), 0 0 0 2px #414746;
+  }
+
+  .screen {
+    inset: 8px;
+    border-radius: 47px;
+    border: 1px solid #292d2e;
+  }
+}
+
+.app-icon[data-app="calendar"] {
+  cursor: pointer;
+}
+
+.calendar-app-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border: 1px solid rgb(0 0 0 / 8%);
+  background: #fff;
+  color: #202124;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+.calendar-icon-weekday {
+  width: 100%;
+  padding-top: 5px;
+  color: #e44343;
+  font-size: clamp(9px, 2.7cqw, 12px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendar-icon-day {
+  color: #202124;
+  font-size: clamp(31px, 9.4cqw, 41px);
+  font-weight: 300;
+  line-height: 1.12;
+}
+
+.calendar-screen {
+  background: #fff;
+  background-image: none;
+  color: #242428;
+  isolation: isolate;
+}
+
+.calendar-screen::before,
+.calendar-screen::after {
+  display: none;
+}
+
+.calendar-header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  height: 56px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
+  align-items: center;
+  gap: 2px;
+  margin: max(22px, env(safe-area-inset-top)) 12px 0;
+}
+
+.calendar-header h1 {
+  overflow: hidden;
+  margin: 0 0 0 5px;
+  font-size: 19px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-toolbar-button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #45454b;
+}
+
+.calendar-toolbar-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.calendar-view-switch {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 38px;
+  margin: 5px 16px 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f0f0f3;
+}
+
+.calendar-view-switch button {
+  flex: 1;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #717178;
+  font-size: 13px;
+}
+
+.calendar-view-switch button.is-selected {
+  background: #e6464f;
+  color: #fff;
+  font-weight: 600;
+}
+
+.calendar-scroll {
+  position: relative;
+  z-index: 1;
+  height: calc(100% - 143px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 30px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.calendar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.calendar-weekdays {
+  height: 30px;
+  align-items: center;
+  color: #77777e;
+  font-size: 12px;
+  text-align: center;
+}
+
+.calendar-grid {
+  grid-auto-rows: minmax(53px, 1fr);
+  border-bottom: 1px solid #ededf0;
+  touch-action: pan-x;
+}
+
+.calendar-day {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 1px 4px;
+  border: 0;
+  background: transparent;
+  color: #27272c;
+}
+
+.calendar-day-number {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.calendar-day-label {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: #92929a;
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-day.is-outside-month {
+  color: #b7b7bd;
+}
+
+.calendar-day.is-outside-month .calendar-day-label {
+  color: #c2c2c7;
+}
+
+.calendar-day.has-festival .calendar-day-label {
+  color: #e14a50;
+}
+
+.calendar-day.is-selected .calendar-day-number {
+  background: #e6464f;
+  color: #fff;
+}
+
+.calendar-agenda {
+  min-height: 172px;
+  margin-top: 4px;
+  padding: 17px 20px 20px;
+  background: #f8f8fa;
+}
+
+.calendar-agenda-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8e8ec;
+}
+
+.calendar-agenda-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.calendar-agenda-heading p {
+  margin: 0;
+  color: #898991;
+  font-size: 12px;
+}
+
+.calendar-events {
+  display: grid;
+  gap: 9px;
+  padding-top: 12px;
+}
+
+.calendar-event-card {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.calendar-event-time {
+  display: flex;
+  min-width: 50px;
+  align-items: center;
+  gap: 6px;
+  color: #888890;
+  font-size: 11px;
+}
+
+.calendar-event-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e6464f;
+}
+
+.calendar-event-title {
+  margin: 0;
+  color: #34343a;
+  font-size: 14px;
+}
+
+.calendar-empty {
+  margin: 7px 0 0;
+  color: #a0a0a7;
+  font-size: 13px;
+}
+
+.calendar-screen .home-indicator {
+  background: #171717;
+  touch-action: none;
+}
+
+.calendar-screen .home-indicator::before {
+  position: absolute;
+  inset: -20px -24px;
+  content: "";
+}
+
+@media (max-height: 700px) {
+  .calendar-grid {
+    grid-auto-rows: minmax(45px, 1fr);
+  }
+
+  .calendar-day-number {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+}
+
+.app-icon[data-app="douyin"] {
+  cursor: pointer;
+}
+
+.app-icon[data-app="xiaohongshu"] {
+  cursor: pointer;
+}
+
+.tiktok-screen {
+  background: #fff;
+  background-image: none;
+  color: #18181b;
+}
+
+.tiktok-screen::before,
+.tiktok-screen::after {
+  display: none;
+}
+
+.tiktok-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 42px;
+  background: #fff;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tiktok-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tiktok-profile-top {
+  position: relative;
+  height: 62cqw;
+  min-height: 170px;
+  color: #fff;
+}
+
+.tiktok-profile-top::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 20%) 0%, transparent 34%, rgb(100 0 0 / 18%) 58%, rgb(111 0 0 / 78%) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.tiktok-cover-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #3b0807;
+  cursor: zoom-in;
+}
+
+.tiktok-cover-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.tiktok-status-bar {
+  z-index: 3;
+  top: max(14px, env(safe-area-inset-top));
+  right: 5.7cqw;
+  left: 5.7cqw;
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
+}
+
+.tiktok-top-actions {
+  position: absolute;
+  z-index: 3;
+  top: max(14cqw, calc(env(safe-area-inset-top) + 30px));
+  right: 4.5cqw;
+  left: 4.5cqw;
+  display: grid;
+  height: 10cqw;
+  grid-template-columns: 10cqw minmax(0, 1fr) 10cqw 10cqw;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.tiktok-back-button,
+.tiktok-header-action {
+  display: grid;
+  width: 10cqw;
+  height: 10cqw;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 26%);
+  color: #fff;
+}
+
+.tiktok-back-button svg,
+.tiktok-header-action svg {
+  width: 5.7cqw;
+  height: 5.7cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.tiktok-avatar-button {
+  position: absolute;
+  z-index: 2;
+  top: 27.5cqw;
+  left: 4.7cqw;
+  width: 30cqw;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #382932;
+  cursor: zoom-in;
+}
+
+.tiktok-avatar-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tiktok-profile-identity {
+  position: absolute;
+  z-index: 2;
+  top: 35.5cqw;
+  right: 2.8cqw;
+  left: 39.5cqw;
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+}
+
+.tiktok-name-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.tiktok-name-row h1 {
+  max-width: 100%;
+  overflow: hidden;
+  margin: 0;
+  font-size: clamp(16px, 5.2cqw, 24px);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tiktok-company,
+.tiktok-account-id {
+  overflow: hidden;
+  margin: 5px 0 0;
+  font-size: clamp(11px, 3.7cqw, 15px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tiktok-company {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tiktok-verified {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  place-items: center;
+  border: 2px solid #ffc32b;
+  border-radius: 50%;
+  color: #ffc32b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tiktok-account-id {
+  color: rgb(255 255 255 / 76%);
+}
+
+.tiktok-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: baseline;
+  padding: 4.7cqw 4.2cqw 0;
+  border-radius: 18px 18px 0 0;
+  background: #fff;
+}
+
+.tiktok-profile-stats div {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.tiktok-profile-stats strong {
+  color: #191a20;
+  font-size: clamp(15px, 5cqw, 20px);
+  font-weight: 750;
+}
+
+.tiktok-profile-stats span {
+  color: #77777e;
+  font-size: clamp(12px, 3.8cqw, 15px);
+}
+
+.tiktok-profile-details {
+  margin: 3.6cqw 4.7cqw 0;
+}
+
+.tiktok-bio {
+  margin: 0 0 2cqw;
+  color: #25252a;
+  font-size: 4.7cqw;
+  line-height: 1.4;
+}
+
+.tiktok-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tiktok-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1cqw 1.7cqw;
+  border-radius: 5px;
+  background: #f2f2f3;
+  color: #5e5e65;
+  font-size: 3.6cqw;
+}
+
+.tiktok-badge-icon {
+  width: 13px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.1px;
+}
+
+.tiktok-profile-buttons {
+  margin: 6.8cqw 4.7cqw 3.9cqw;
+}
+
+.tiktok-profile-buttons button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 10.5cqw;
+  border: 0;
+  border-radius: 1.8cqw;
+  background: #fe2c55;
+  color: #fff;
+  font-size: 4.4cqw;
+  font-weight: 500;
+}
+
+.tiktok-profile-buttons button span {
+  margin-right: 1.2cqw;
+  font-size: 5.7cqw;
+  vertical-align: -1px;
+}
+
+.tiktok-profile-tabs {
+  display: flex;
+  height: 14cqw;
+  align-items: stretch;
+  border-bottom: 1px solid #ededee;
+}
+
+.tiktok-profile-tabs button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4.7cqw;
+  border: 0;
+  background: #fff;
+  color: #202027;
+  font-size: 5cqw;
+  font-weight: 700;
+}
+
+.tiktok-tabs-chevron {
+  width: 10px;
+  height: 7px;
+  fill: #202027;
+  stroke: none;
+}
+
+.tiktok-profile-tabs button.is-selected {
+  color: #202027;
+  font-weight: 700;
+}
+
+.tiktok-profile-tabs button.is-selected::after {
+  position: absolute;
+  right: 4.7cqw;
+  bottom: 0;
+  left: 4.7cqw;
+  height: 0;
+  background: transparent;
+  content: "";
+}
+
+.tiktok-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.tiktok-video-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.76;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #e7e7e9;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tiktok-video-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tiktok-screen .home-indicator {
+  z-index: 3;
+  background: #171717;
+  touch-action: none;
+}
+
+.tiktok-screen .home-indicator::before {
+  position: absolute;
+  inset: -20px -24px;
+  content: "";
+}
+
+.xiaohongshu-screen {
+  background: #17171b;
+  background-image: none;
+  color: #f7f7f8;
+}
+
+.xiaohongshu-screen::before,
+.xiaohongshu-screen::after {
+  display: none;
+}
+
+.xiaohongshu-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 42px;
+  background: #17171b;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.xiaohongshu-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.xiaohongshu-profile-header {
+  padding: 5.5cqw 4.5cqw 4cqw;
+  background-image:
+    linear-gradient(145deg, rgb(55 57 73 / 70%), rgb(69 70 85 / 74%)),
+    url("assets/xiaohongshu-profile-background.png");
+  background-position: center;
+  background-size: cover;
+  color: #f7f7f8;
+}
+
+.xiaohongshu-top-actions {
+  display: flex;
+  height: 8cqw;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.xiaohongshu-back-button,
+.xiaohongshu-more-button {
+  display: grid;
+  width: 9cqw;
+  height: 9cqw;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.xiaohongshu-top-actions svg {
+  width: 6cqw;
+  height: 6cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 5cqw;
+  margin-top: 4cqw;
+}
+
+.xiaohongshu-avatar {
+  display: block;
+  width: 24cqw;
+  aspect-ratio: 1;
+  flex: 0 0 24cqw;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  background-color: #d3d0c7;
+  background-image: url("assets/xiaohongshu-avatar.png");
+  background-position: center 39.4%;
+  background-repeat: no-repeat;
+  background-size: 120% auto;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xiaohongshu-profile-name {
+  min-width: 0;
+}
+
+.xiaohongshu-profile-name h1 {
+  overflow: hidden;
+  margin: 0 0 2cqw;
+  font-size: clamp(18px, 5.6cqw, 24px);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xiaohongshu-profile-name p {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  margin: 0;
+  color: #f3f3f5;
+  font-size: clamp(12px, 3.8cqw, 16px);
+  line-height: 1.5;
+}
+
+.xiaohongshu-verified {
+  display: inline-grid;
+  width: 4.5cqw;
+  height: 4.5cqw;
+  flex: 0 0 4.5cqw;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff174d;
+  color: #fff;
+  font-size: 2.8cqw;
+  font-weight: 800;
+}
+
+.xiaohongshu-profile-name .xiaohongshu-location {
+  margin-top: 1cqw;
+  color: rgb(255 255 255 / 72%);
+}
+
+.xiaohongshu-profile-stats {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 7cqw;
+}
+
+.xiaohongshu-profile-stats div {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 1.5cqw;
+  white-space: nowrap;
+}
+
+.xiaohongshu-following-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5cqw;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.xiaohongshu-profile-stats strong {
+  font-size: clamp(16px, 5cqw, 21px);
+  font-weight: 750;
+}
+
+.xiaohongshu-profile-stats span {
+  font-size: clamp(12px, 3.8cqw, 16px);
+}
+
+.xiaohongshu-bio {
+  margin: 4cqw 0 0;
+  font-size: clamp(13px, 4cqw, 17px);
+  line-height: 1.5;
+}
+
+.xiaohongshu-notes-header {
+  display: flex;
+  min-height: 14cqw;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5.5cqw;
+  border-radius: 4cqw 4cqw 0 0;
+  background: #17171b;
+}
+
+.xiaohongshu-notes-header > span {
+  font-size: clamp(18px, 5.5cqw, 23px);
+  font-weight: 650;
+}
+
+.xiaohongshu-notes-header button {
+  display: grid;
+  width: 9cqw;
+  height: 9cqw;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #55555d;
+}
+
+.xiaohongshu-notes-header svg {
+  width: 6cqw;
+  height: 6cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.7px;
+}
+
+.xiaohongshu-note-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5cqw;
+  padding: 1.5cqw;
+  background: #101012;
+}
+
+.xiaohongshu-note-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.5cqw;
+}
+
+.xiaohongshu-note-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2cqw;
+}
+
+.xiaohongshu-note-card {
+  position: relative;
+}
+
+.xiaohongshu-note-like {
+  position: absolute;
+  bottom: var(--like-bottom, 5%);
+  left: var(--like-left, 65.3%);
+  display: grid;
+  width: 8.5%;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: #19191f;
+  color: #92939b;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xiaohongshu-note-like svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-note-like.is-liked {
+  color: #ff174d;
+}
+
+.xiaohongshu-note-like.is-liked svg {
+  fill: currentColor;
+}
+
+.xiaohongshu-note-like:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.xiaohongshu-screen .home-indicator {
+  z-index: 3;
+  background: #fff;
+  touch-action: none;
+}
+
+.xiaohongshu-screen .home-indicator::before {
+  position: absolute;
+  inset: -20px -24px;
+  content: "";
+}
+
+.xiaohongshu-following-screen {
+  background: #101012;
+  background-image: none;
+  color: #f5f5f7;
+}
+
+.xiaohongshu-following-screen::before,
+.xiaohongshu-following-screen::after {
+  display: none;
+}
+
+.xiaohongshu-following-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #101012;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.xiaohongshu-following-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.xiaohongshu-following-status {
+  z-index: 2;
+  color: #f5f5f7;
+}
+
+.xiaohongshu-following-header {
+  position: relative;
+  display: flex;
+  height: 12cqw;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12cqw;
+}
+
+.xiaohongshu-following-header h1 {
+  margin: 0;
+  font-size: clamp(18px, 5.2cqw, 22px);
+  font-weight: 500;
+}
+
+.xiaohongshu-following-back {
+  position: absolute;
+  top: 50%;
+  left: 4.5cqw;
+  display: grid;
+  width: 9cqw;
+  height: 9cqw;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f5f5f7;
+  transform: translateY(-50%);
+}
+
+.xiaohongshu-following-back svg {
+  width: 6cqw;
+  height: 6cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-following-tabs {
+  display: flex;
+  height: 16cqw;
+  align-items: center;
+  justify-content: center;
+  gap: 5.5cqw;
+}
+
+.xiaohongshu-following-tabs button {
+  position: relative;
+  display: inline-flex;
+  height: 100%;
+  align-items: center;
+  gap: 1.5cqw;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #77777e;
+  font-size: clamp(14px, 4.5cqw, 19px);
+  white-space: nowrap;
+}
+
+.xiaohongshu-following-tabs button.is-selected {
+  color: #e8e8eb;
+  font-weight: 600;
+}
+
+.xiaohongshu-following-tabs button.is-selected::after {
+  position: absolute;
+  right: 0;
+  bottom: 1.5cqw;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #ff174d;
+  content: "";
+}
+
+.xiaohongshu-following-tabs svg {
+  width: 4.7cqw;
+  height: 4.7cqw;
+  flex: 0 0 4.7cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-following-tabs .xiaohongshu-info-icon {
+  width: 4.2cqw;
+  height: 4.2cqw;
+  flex-basis: 4.2cqw;
+}
+
+.xiaohongshu-following-list {
+  min-height: calc(100% - 40cqw);
+  padding-top: 3cqw;
+  background: #19191d;
+}
+
+.xiaohongshu-following-person {
+  display: grid;
+  grid-template-columns: 14cqw minmax(0, 1fr) 19cqw;
+  align-items: center;
+  gap: 3.5cqw;
+  padding: 2cqw 4.5cqw;
+}
+
+.xiaohongshu-following-person > img {
+  display: block;
+  width: 14cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.xiaohongshu-following-person-info {
+  min-width: 0;
+}
+
+.xiaohongshu-following-person-info h2 {
+  overflow: hidden;
+  margin: 0 0 1cqw;
+  color: #f5f5f7;
+  font-size: clamp(16px, 4.8cqw, 20px);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xiaohongshu-following-person-info p {
+  overflow: hidden;
+  margin: 0;
+  color: #77777f;
+  font-size: clamp(12px, 4cqw, 17px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xiaohongshu-following-person > button {
+  width: 19cqw;
+  height: 8.5cqw;
+  padding: 0;
+  border: 1px solid #39393f;
+  border-radius: 999px;
+  background: transparent;
+  color: #d7d7dc;
+  font-size: clamp(13px, 4.2cqw, 18px);
+}
+
+.xiaohongshu-following-screen .home-indicator {
+  background: #707077;
+  opacity: 0.75;
+}
+
+.xiaohongshu-avatar-viewer {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 52px 16px;
+  background: rgb(0 0 0 / 92%);
+}
+
+.xiaohongshu-avatar-viewer.is-hidden {
+  display: none;
+}
+
+.xiaohongshu-avatar-large {
+  width: min(82cqw, 350px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #d3d0c7;
+  background-image: url("assets/xiaohongshu-avatar.png");
+  background-position: center 39.4%;
+  background-repeat: no-repeat;
+  background-size: 120% auto;
+}
+
+.xiaohongshu-avatar-close {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: 18px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.xiaohongshu-avatar-close svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2px;
+}
+
+.tiktok-image-viewer {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+}
+
+.tiktok-image-viewer {
+  display: grid;
+  place-items: center;
+  padding: 52px 16px;
+  background: rgb(0 0 0 / 94%);
+}
+
+.tiktok-image-viewer.is-hidden {
+  display: none;
+}
+
+.tiktok-image-viewer > img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.tiktok-image-viewer > img.is-hidden {
+  display: none;
+}
+
+.tiktok-image-viewer > video {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.tiktok-image-viewer > video.is-hidden {
+  display: none;
+}
+
+.tiktok-image-close {
+  position: absolute;
+  z-index: 1;
+  top: max(18px, env(safe-area-inset-top));
+  right: 18px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+}
+
+.tiktok-image-close svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2px;
+}
+
+@media (max-width: 360px) {
+  .tiktok-profile-stats {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .tiktok-profile-stats div {
+    gap: 2px;
+  }
+
+  .tiktok-profile-stats strong {
+    font-size: 15px;
+  }
+}
+
+.app-icon[data-app="weibo"] {
+  cursor: pointer;
+}
+
+.weibo-screen {
+  background: #fff;
+  background-image: none;
+  color: #242428;
+}
+
+.weibo-screen::before,
+.weibo-screen::after {
+  display: none;
+}
+
+.weibo-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 48px;
+  background: #fff;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.weibo-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.weibo-cover {
+  position: relative;
+  height: 48.6cqw;
+  overflow: hidden;
+  background: #9990d4;
+}
+
+.weibo-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.weibo-cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.weibo-back-button {
+  position: absolute;
+  z-index: 1;
+  top: max(16px, env(safe-area-inset-top));
+  left: 14px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 24%);
+  color: #fff;
+}
+
+.weibo-back-button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.weibo-profile-panel {
+  position: relative;
+  height: 38.5cqw;
+  background: #fff;
+}
+
+.weibo-avatar {
+  position: absolute;
+  top: -11.1cqw;
+  left: 2.4cqw;
+  display: block;
+  width: 29.85cqw;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.95px solid #fff;
+  border-radius: 50%;
+  background: #f2f2f2;
+  cursor: zoom-in;
+}
+
+.weibo-avatar > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.weibo-avatar-v {
+  position: absolute;
+  right: -3.9px;
+  bottom: -1.95px;
+  display: grid;
+  width: 5.85cqw;
+  height: 5.85cqw;
+  place-items: center;
+  border: 1.95px solid #fff;
+  border-radius: 50%;
+  background: #ff9a00;
+  color: #fff;
+  font-size: 3.15cqw;
+  font-weight: 800;
+}
+
+.weibo-identity {
+  position: absolute;
+  top: 4.65cqw;
+  right: 1.8cqw;
+  left: 32.8cqw;
+}
+
+.weibo-identity h1 {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1.5cqw;
+  margin: 0;
+  color: #17171b;
+  font-size: 4.875cqw;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.weibo-verified {
+  width: 4.875cqw;
+  height: 4.875cqw;
+  flex: 0 0 auto;
+  color: #54a9f6;
+}
+
+.weibo-medal {
+  display: inline-grid;
+  width: 4.65cqw;
+  height: 4.65cqw;
+  flex: 0 0 4.65cqw;
+  place-items: center;
+  border: 1.95px solid #ee9b28;
+  border-radius: 50%;
+  background: #ffcf52;
+  color: #e57721;
+  font-size: 3.525cqw;
+  line-height: 1;
+}
+
+.weibo-account-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 1cqw;
+  margin-top: 3.525cqw;
+  color: #77777e;
+  font-size: 3.525cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.weibo-account-stats span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.975cqw;
+}
+
+.weibo-account-stats strong {
+  color: #242428;
+  font-size: 4.275cqw;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.weibo-profile-details {
+  position: absolute;
+  top: 24.3cqw;
+  right: 7.8cqw;
+  left: 7.2cqw;
+  color: #85858b;
+  font-size: 3.525cqw;
+  line-height: 1.2;
+}
+
+.weibo-profile-details p {
+  display: flex;
+  align-items: center;
+  gap: 3.525cqw;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.weibo-profile-details p + p {
+  margin-top: 1.95cqw;
+}
+
+.weibo-member-icon,
+.weibo-location-icon {
+  width: 3.9cqw;
+  height: 3.9cqw;
+  flex: 0 0 3.9cqw;
+  fill: none;
+  stroke: #718aa0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5px;
+}
+
+.weibo-info-icon {
+  display: inline-grid;
+  width: 3.525cqw;
+  height: 3.525cqw;
+  place-items: center;
+  border: 1.95px solid currentColor;
+  border-radius: 50%;
+  font-size: 2.325cqw;
+  line-height: 1;
+}
+
+.weibo-profile-tabs {
+  display: grid;
+  height: 12.3cqw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #f1f1f1;
+  border-bottom: 1px solid #ededed;
+  background: #fff;
+}
+
+.weibo-profile-tabs button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #414145;
+  font-size: 4.875cqw;
+  font-weight: 500;
+}
+
+.weibo-profile-tabs button.is-selected {
+  color: #ff8200;
+  font-weight: 650;
+}
+
+.weibo-profile-tabs button.is-selected::after {
+  position: absolute;
+  right: 33%;
+  bottom: 0;
+  left: 33%;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  content: "";
+}
+
+.weibo-tab-content {
+  min-height: 140px;
+  background: #fff;
+}
+
+.weibo-album {
+  padding: 3cqw 0 4cqw;
+  background: #fff;
+}
+
+.weibo-album-title {
+  margin: 0 3.1cqw 3.4cqw;
+  color: #333;
+  font-size: 4.2cqw;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.weibo-album-month {
+  display: grid;
+  grid-template-columns: 9cqw minmax(0, 1fr);
+  column-gap: 1.2cqw;
+  align-items: start;
+  margin: 0 2cqw 3.2cqw;
+}
+
+.weibo-album-month-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.5cqw;
+  color: #424247;
+}
+
+.weibo-album-month-number {
+  font-size: 4.2cqw;
+  line-height: 1.05;
+}
+
+.weibo-album-month-unit {
+  margin-top: 0.5cqw;
+  font-size: 3.6cqw;
+  line-height: 1.05;
+}
+
+.weibo-album-month-year {
+  margin-top: 1.7cqw;
+  color: #999;
+  font-size: 2.9cqw;
+  line-height: 1.1;
+}
+
+.weibo-album-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8cqw;
+}
+
+.weibo-album-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.2cqw;
+  background: #f3f3f3;
+  cursor: zoom-in;
+}
+
+.weibo-album-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.weibo-featured-post {
+  padding: 2.5cqw 3.1cqw 3.5cqw;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.weibo-post-header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 4.4cqw;
+}
+
+.weibo-post-avatar-wrap {
+  position: relative;
+  display: block;
+  width: 11cqw;
+  height: 11cqw;
+  flex: 0 0 11cqw;
+}
+
+.weibo-post-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.weibo-post-avatar-v {
+  position: absolute;
+  right: -0.65cqw;
+  bottom: -0.65cqw;
+  display: grid;
+  width: 3.65cqw;
+  height: 3.65cqw;
+  place-items: center;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #ff9a00;
+  color: #fff;
+  font-size: 2.35cqw;
+  font-weight: 800;
+}
+
+.weibo-post-byline {
+  min-width: 0;
+  padding-top: 0.8cqw;
+}
+
+.weibo-post-name {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  color: #f05a20;
+  font-size: 4.5cqw;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.weibo-post-name strong {
+  color: #333;
+  font-size: 4.5cqw;
+  font-weight: 700;
+}
+
+.weibo-topic-mark {
+  display: block;
+  width: 4.5cqw;
+  height: 4.5cqw;
+  flex: 0 0 4.5cqw;
+  object-fit: contain;
+}
+
+.weibo-post-topic {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weibo-post-byline p {
+  margin: 1.3cqw 0 0;
+  color: #999;
+  font-size: 3.8cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.weibo-post-chevron {
+  display: grid;
+  width: 3cqw;
+  height: 3cqw;
+  flex: 0 0 3cqw;
+  place-items: center;
+  margin: 0.8cqw 0 0 auto;
+  color: #777;
+}
+
+.weibo-post-chevron svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.weibo-post-copy {
+  margin: 2.2cqw 0 2.4cqw;
+  font-size: 4.2cqw;
+  line-height: 1.2;
+}
+
+.weibo-post-copy-hashtag {
+  color: #4a83c2;
+}
+
+.weibo-post-mention {
+  color: #f05a20;
+}
+
+.weibo-post-copy-toggle {
+  margin-left: 0.3em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4a83c2;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.weibo-repost-card {
+  padding: 2cqw;
+  border-radius: 1.6cqw;
+  background: #f5f5f5;
+}
+
+.weibo-repost-byline {
+  margin: 0;
+  font-size: 4cqw;
+  line-height: 1.2;
+}
+
+.weibo-repost-author {
+  color: #4a83c2;
+}
+
+.weibo-repost-verified {
+  display: inline-grid;
+  width: 3.5cqw;
+  height: 3.5cqw;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff9a00;
+  color: #fff;
+  font-size: 2.4cqw;
+  font-weight: 800;
+  vertical-align: 0.1cqw;
+}
+
+.weibo-repost-month {
+  display: inline-block;
+  padding: 0.1cqw 0.6cqw;
+  border-radius: 0.5cqw;
+  background: #f59b35;
+  color: #fff;
+  font-size: 3.2cqw;
+  line-height: 1.2;
+  vertical-align: 0.1cqw;
+}
+
+.weibo-repost-copy {
+  margin: 1.2cqw 0 2cqw;
+  font-size: 3.8cqw;
+  line-height: 1.3;
+}
+
+.weibo-repost-copy .weibo-post-copy-preview::after {
+  content: "...";
+}
+
+.weibo-post-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  margin-top: 2.8cqw;
+  padding-top: 1.8cqw;
+  border-top: 1px solid #f0f0f0;
+  color: #888;
+}
+
+.weibo-post-action-static,
+.weibo-post-action-button {
+  display: flex;
+  min-height: 7cqw;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.weibo-post-action-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.weibo-post-action-button[aria-expanded="true"] {
+  color: #4a83c2;
+}
+
+.weibo-post-action-static svg,
+.weibo-post-action-button svg,
+.weibo-comment-actions svg {
+  display: block;
+  width: 4.5cqw;
+  height: 4.5cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6px;
+}
+
+.weibo-post-comment {
+  display: flex;
+  gap: 2.8cqw;
+  margin-top: 1.8cqw;
+  padding-top: 2.2cqw;
+  border-top: 1px solid #f0f0f0;
+}
+
+.weibo-post-comment[hidden] {
+  display: none;
+}
+
+.weibo-post-comment--conversation {
+  display: block;
+}
+
+.weibo-comment-context {
+  margin-bottom: 1.5cqw;
+}
+
+.weibo-comment-avatar-wrap {
+  position: relative;
+  display: block;
+  width: 9cqw;
+  height: 9cqw;
+  flex: 0 0 9cqw;
+}
+
+.weibo-comment-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.weibo-comment-avatar-badge {
+  position: absolute;
+  right: -0.5cqw;
+  bottom: -0.5cqw;
+  display: grid;
+  width: 3cqw;
+  height: 3cqw;
+  place-items: center;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #ff9a00;
+  color: #fff;
+  font-size: 1.9cqw;
+  font-weight: 800;
+}
+
+.weibo-comment-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.weibo-comment-line {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  margin: 0 0 1.4cqw;
+  color: #333;
+  font-size: 3.5cqw;
+  line-height: 1.35;
+}
+
+.weibo-comment-author {
+  color: #f05a20;
+}
+
+.weibo-comment-vip {
+  padding: 0.2cqw 0.7cqw;
+  border-radius: 0.7cqw;
+  background: #ffe6ae;
+  color: #936414;
+  font-size: 2.4cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.weibo-comment-verified {
+  padding: 0 0.45cqw;
+  border-radius: 0.5cqw;
+  background: #f47b3b;
+  color: #fff;
+  font-size: 2.5cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.weibo-comment-blogger {
+  padding: 0.2cqw 0.7cqw;
+  border-radius: 0.5cqw;
+  background: #f47b3b;
+  color: #fff;
+  font-size: 2.4cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.weibo-comment-fan {
+  padding: 0.2cqw 0.7cqw;
+  border-radius: 0.5cqw;
+  background: #b6dff7;
+  color: #3879a7;
+  font-size: 2.4cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.weibo-comment-photo-button {
+  display: block;
+  width: 29.35cqw;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.4cqw;
+  background: #16151b;
+  cursor: zoom-in;
+}
+
+.weibo-repost-photo-button {
+  margin-top: 1.2cqw;
+}
+
+.weibo-comment-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.weibo-repost-time {
+  display: block;
+  margin-top: 2cqw;
+  color: #999;
+  font-size: 2.9cqw;
+  line-height: 1.2;
+}
+
+.weibo-comment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 1.4cqw;
+  color: #999;
+  font-size: 2.9cqw;
+  line-height: 1.2;
+}
+
+.weibo-comment-actions,
+.weibo-comment-like {
+  display: flex;
+  align-items: center;
+}
+
+.weibo-comment-actions {
+  gap: 2.5cqw;
+}
+
+.weibo-comment-actions > span {
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+}
+
+.weibo-comment-actions svg {
+  width: 3.7cqw;
+  height: 3.7cqw;
+}
+
+.weibo-comment-thread {
+  margin-top: 1.5cqw;
+  padding-left: 2cqw;
+  border-left: 1px solid #ededed;
+}
+
+.weibo-comment-reply + .weibo-comment-reply {
+  margin-top: 1.3cqw;
+}
+
+.weibo-comment-reply--with-avatar {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5cqw;
+}
+
+.weibo-comment-reply-avatar-wrap {
+  position: relative;
+  display: block;
+  width: 7cqw;
+  height: 7cqw;
+  flex: 0 0 7cqw;
+}
+
+.weibo-comment-reply-avatar-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.weibo-comment-reply-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.weibo-comment-reply p {
+  margin: 0;
+  color: #333;
+  font-size: 3.3cqw;
+  line-height: 1.45;
+}
+
+.weibo-comment-reply time {
+  display: block;
+  margin-top: 0.6cqw;
+  color: #999;
+  font-size: 2.9cqw;
+  line-height: 1.2;
+}
+
+.weibo-comment-mention {
+  color: #f05a20;
+}
+
+.weibo-comment-view-photo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #df9b25;
+  font: inherit;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.weibo-comment-view-photo--orange {
+  color: #f05a20;
+}
+
+.weibo-comment-view-photo svg {
+  display: inline-block;
+  width: 3.2cqw;
+  height: 3.2cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6px;
+  vertical-align: -0.5cqw;
+}
+
+.weibo-post-copy-emoji {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  vertical-align: -0.18em;
+}
+
+.weibo-post-images {
+  display: grid;
+  width: 61.5cqw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6cqw;
+}
+
+.weibo-post-images--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.weibo-post-images--single .weibo-post-image {
+  aspect-ratio: 2 / 3;
+}
+
+.weibo-post-images--single-thumbnail {
+  width: 100cqw;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.weibo-post-images--single-thumbnail .weibo-post-image {
+  aspect-ratio: 1;
+}
+
+.weibo-post-images--three-columns {
+  width: 92.55cqw;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.weibo-repost-card .weibo-post-images--three-columns {
+  width: 100%;
+}
+
+.weibo-post-image[hidden] {
+  display: none;
+}
+
+.weibo-post-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.2cqw;
+  background: #16151b;
+  cursor: zoom-in;
+}
+
+.weibo-post-image-live {
+  position: absolute;
+  z-index: 2;
+  right: 1cqw;
+  bottom: 1cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0.6cqw 1cqw;
+  border-radius: 1cqw;
+  background: rgb(255 255 255 / 84%);
+  color: #222;
+  font-size: 2.2cqw;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.weibo-post-image-live::before {
+  width: 0.95em;
+  height: 0.95em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0 22%, transparent 26%);
+  content: "";
+}
+
+.weibo-post-image--more::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 48%);
+  content: "";
+}
+
+.weibo-post-image-more {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 8cqw;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.weibo-post-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.weibo-image-viewer {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 52px 16px;
+  background: rgb(0 0 0 / 94%);
+}
+
+.weibo-image-viewer.is-hidden {
+  display: none;
+}
+
+.weibo-image-viewer > img,
+.weibo-image-viewer > video {
+  grid-area: 1 / 1;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.weibo-image-viewer > img.is-hidden,
+.weibo-image-viewer > video.is-hidden {
+  display: none;
+}
+
+.weibo-image-viewer > img {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.weibo-image-close {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: 18px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+}
+
+.weibo-image-close svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2px;
+}
+
+.weibo-screen .home-indicator {
+  z-index: 3;
+  background: #171717;
+  touch-action: none;
+}
+
+.weibo-screen .home-indicator::before {
+  position: absolute;
+  inset: -20px -24px;
+  content: "";
+}
+
+.instagram-screen {
+  background: #080b10;
+  background-image: none;
+  color: #f5f5f7;
+}
+
+.instagram-screen::before,
+.instagram-screen::after {
+  display: none;
+}
+
+.instagram-status-bar {
+  top: 14px;
+  right: 22px;
+  left: 22px;
+  z-index: 6;
+}
+
+.instagram-toolbar {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  height: 48px;
+  align-items: center;
+  gap: 8px;
+}
+
+.instagram-toolbar h1 {
+  flex: 1;
+  overflow: hidden;
+  margin: 0;
+  font-size: clamp(16px, 4.8cqw, 21px);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instagram-toolbar button {
+  display: grid;
+  width: 40px;
+  height: 44px;
+  flex: 0 0 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.instagram-toolbar button svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.instagram-content {
+  position: absolute;
+  inset: 108px 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 14px 36px;
+  scrollbar-width: none;
+}
+
+.instagram-content::-webkit-scrollbar {
+  display: none;
+}
+
+.instagram-profile-overview {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+  padding-left: 12px;
+}
+
+.instagram-avatar-button {
+  display: block;
+  width: 82px;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: #20242b;
+  cursor: pointer;
+}
+
+.instagram-avatar-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.instagram-profile-summary {
+  min-width: 0;
+}
+
+.instagram-profile-summary h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.instagram-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.instagram-profile-stats div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.instagram-profile-stats strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.instagram-profile-stats span {
+  font-size: 16px;
+}
+
+.instagram-bio {
+  margin: 8px 0 2px;
+  color: #91aaff;
+  font-size: 16px;
+}
+
+.instagram-followed-by {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.instagram-followed-by img {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.instagram-followed-by strong {
+  font-weight: 700;
+}
+
+.instagram-profile-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px;
+  gap: 8px;
+  margin: 0 -7px;
+}
+
+.instagram-profile-actions button {
+  display: flex;
+  min-width: 0;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: #2b3037;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.instagram-profile-actions button svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9px;
+}
+
+.instagram-profile-actions button:first-child svg {
+  width: 12px;
+  height: 12px;
+}
+
+.instagram-profile-tabs {
+  display: grid;
+  height: 38px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 14px -14px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 13%);
+}
+
+.instagram-profile-tabs.is-shuyuan-profile {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.instagram-profile-tabs button[hidden] {
+  display: none;
+}
+
+.instagram-profile-tabs button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a7abb4;
+}
+
+.instagram-profile-tabs button.is-selected {
+  color: #f5f5f7;
+}
+
+.instagram-profile-tabs button.is-selected::after {
+  position: absolute;
+  right: 16%;
+  bottom: -1px;
+  left: 16%;
+  height: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.instagram-profile-tabs svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.instagram-profile-tabs button.is-selected:first-child svg rect {
+  fill: currentColor;
+  stroke: none;
+}
+
+.instagram-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0 -14px;
+}
+
+.instagram-post-grid > button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #15181e;
+  cursor: pointer;
+}
+
+.instagram-post-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.76;
+  object-fit: cover;
+}
+
+.instagram-post-grid > .instagram-reel-thumbnail {
+  position: relative;
+  aspect-ratio: 0.56;
+  border-radius: 10px;
+}
+
+.instagram-reel-thumbnail img {
+  height: 100%;
+}
+
+.instagram-post-screen {
+  background: #080b10;
+  background-image: none;
+  color: #f5f5f7;
+}
+
+.instagram-post-status-bar {
+  z-index: 3;
+}
+
+.instagram-post-screen::before,
+.instagram-post-screen::after {
+  display: none;
+}
+
+.instagram-post-scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  padding-bottom: 36px;
+  scrollbar-width: none;
+}
+
+.instagram-post-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.instagram-post {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.instagram-post-header {
+  display: flex;
+  height: 56px;
+  flex: 0 0 56px;
+  align-items: center;
+  gap: 18px;
+  padding: 0 12px;
+  margin-top: 54px;
+}
+
+.instagram-post-header button {
+  display: grid;
+  width: 40px;
+  height: 44px;
+  flex: 0 0 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.instagram-post-header svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.instagram-post-header h1 {
+  margin: 0;
+  font-size: clamp(17px, 5cqw, 20px);
+  font-weight: 700;
+}
+
+.instagram-post-author {
+  display: flex;
+  height: 64px;
+  flex: 0 0 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.instagram-post-author-avatars {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+}
+
+.instagram-post-author-avatars img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #080b10;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.instagram-post-author-avatars img:nth-child(2) {
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+}
+
+.instagram-post-author-avatars img[hidden] {
+  display: none;
+}
+
+.instagram-post-author-avatars.is-collaborative {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+}
+
+.instagram-post-author-avatars.is-collaborative img:first-child {
+  left: 12px;
+}
+
+.instagram-post-author-avatars.is-collaborative img:nth-child(2) {
+  top: 12px;
+  left: 0;
+}
+
+.instagram-post-author > strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instagram-post-author-avatars.is-collaborative + strong {
+  font-size: clamp(10px, 3.6cqw, 16px);
+}
+
+.instagram-post-author > button {
+  display: grid;
+  width: 32px;
+  height: 40px;
+  flex: 0 0 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.instagram-post-author > button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2px;
+}
+
+.instagram-post-media {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  flex: 0 1 auto;
+  aspect-ratio: 0.75;
+  overflow: hidden;
+  background: #15181e;
+}
+
+.instagram-post-media.is-swipeable {
+  touch-action: pan-y;
+}
+
+.instagram-post-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.instagram-post-media > span {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 62%);
+  font-size: 14px;
+}
+
+.instagram-post-media > span[hidden] {
+  display: none;
+}
+
+.instagram-post-pagination {
+  display: flex;
+  min-height: 23px;
+  flex: 0 0 23px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.instagram-post-pagination span {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #4a515b;
+}
+
+.instagram-post-pagination span.is-current {
+  background: #6678ff;
+}
+
+.instagram-post-pagination span.is-small {
+  width: 4px;
+  height: 4px;
+  flex-basis: 4px;
+}
+
+.instagram-post-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 14px 8px;
+}
+
+.instagram-post-actions > div {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(2px, 1cqw, 4px);
+  font-size: clamp(12px, 3.7cqw, 16px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.instagram-post-actions svg {
+  width: clamp(19px, 6cqw, 26px);
+  height: clamp(19px, 6cqw, 26px);
+  flex: 0 0 clamp(19px, 6cqw, 26px);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.instagram-post-actions .instagram-post-bookmark {
+  margin-left: 2px;
+}
+
+.instagram-post-caption {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 4px 9px 0;
+  font-size: 16px;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.instagram-post-caption.is-hidden {
+  display: none;
+}
+
+.instagram-post-caption strong {
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+.instagram-post-caption-hashtag {
+  color: #91aaff;
+}
+
+.instagram-post-caption-emoji {
+  display: inline-block;
+  width: clamp(24px, 9.8cqw, 42px);
+  height: clamp(9px, 3.8cqw, 16px);
+  object-fit: cover;
+  object-position: center;
+  vertical-align: -3px;
+  mix-blend-mode: screen;
+}
+
+.instagram-post-date {
+  display: block;
+  flex: 0 0 auto;
+  padding: 8px 14px 24px;
+  color: #a7abb4;
+  font-size: 14px;
+}
+
+.instagram-post-screen .home-indicator {
+  z-index: 6;
+  background: rgb(255 255 255 / 65%);
+}
+
+.instagram-avatar-viewer {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(5 8 12 / 42%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.instagram-avatar-viewer.is-hidden {
+  display: none;
+}
+
+.instagram-avatar-viewer img {
+  display: block;
+  width: min(66cqw, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.instagram-screen .home-indicator {
+  z-index: 6;
+  background: rgb(255 255 255 / 65%);
+}
+
+.instagram-screen.is-shuyuan-profile .instagram-followed-by {
+  margin-top: 12px;
+}
+
+.instagram-reel-screen {
+  background: #080b10;
+  background-image: none;
+  color: #fff;
+}
+
+.instagram-reel-screen::before,
+.instagram-reel-screen::after {
+  display: none;
+}
+
+.instagram-reel-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #050608;
+}
+
+.instagram-reel-media > img,
+.instagram-reel-media > video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.instagram-reel-media > video {
+  z-index: 0;
+}
+
+.instagram-reel-media > img {
+  z-index: 1;
+}
+
+.instagram-reel-media > img.is-hidden,
+.instagram-reel-media > video.is-hidden {
+  display: none;
+}
+
+.instagram-reel-unavailable {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  padding: 8px 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 18px;
+  background: rgb(0 0 0 / 62%);
+  font-size: 12px;
+}
+
+.instagram-reel-unavailable[hidden] {
+  display: none;
+}
+
+.instagram-reel-status-bar {
+  z-index: 3;
+  top: 14px;
+  right: 22px;
+  left: 22px;
+  color: #fff;
+  font-size: 13px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
+}
+
+.instagram-reel-status-bar .status-icons svg {
+  height: 10px;
+}
+
+.instagram-reel-status-bar .signal-icon {
+  width: 12px;
+}
+
+.instagram-reel-status-bar .wifi-icon {
+  width: 14px;
+}
+
+.instagram-reel-status-bar .battery-icon {
+  width: 18px;
+}
+
+.instagram-reel-header {
+  position: absolute;
+  z-index: 3;
+  top: 56px;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  height: 48px;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
+}
+
+.instagram-reel-header h1 {
+  flex: 1;
+  margin: 0 0 0 10px;
+  font-size: clamp(16px, 4.2cqw, 19px);
+  font-weight: 700;
+}
+
+.instagram-reel-header button {
+  display: grid;
+  width: 42px;
+  height: 44px;
+  flex: 0 0 42px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.instagram-reel-header button svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.instagram-reel-actions {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
+}
+
+.instagram-reel-actions > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.instagram-reel-actions svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6px;
+}
+
+.instagram-reel-caption {
+  position: absolute;
+  z-index: 2;
+  right: 68px;
+  bottom: 92px;
+  left: 16px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 65%);
+}
+
+.instagram-reel-author {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.instagram-reel-author strong {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instagram-reel-avatars {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+}
+
+.instagram-reel-avatars img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 29px;
+  height: 29px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.instagram-reel-avatars img:nth-child(2) {
+  top: 8px;
+  left: 8px;
+}
+
+.instagram-reel-caption p {
+  overflow: hidden;
+  margin: 0;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instagram-reel-comment-bar {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  bottom: 25px;
+  left: 18px;
+  display: flex;
+  height: 54px;
+  align-items: center;
+  padding: 0 20px;
+  border-radius: 30px;
+  background: #25282e;
+  color: #f1f1f2;
+  font-size: 13px;
+}
+
+.instagram-reel-screen .home-indicator {
+  z-index: 4;
+  background: rgb(255 255 255 / 65%);
+}
+
+.xiaohongshu-note-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.xiaohongshu-note-detail-screen {
+  background: #08080a;
+  background-image: none;
+  color: #fff;
+}
+
+.xiaohongshu-note-detail-screen::before,
+.xiaohongshu-note-detail-screen::after {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen > video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #08080a;
+  object-fit: cover;
+}
+
+.xiaohongshu-note-detail-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 36%), transparent 22%, transparent 58%, rgb(0 0 0 / 56%));
+}
+
+.xiaohongshu-note-video-error {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 8cqw;
+  left: 8cqw;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(13px, 3.8cqw, 16px);
+  text-align: center;
+  text-shadow: 0 1px 5px #000;
+  transform: translateY(9cqw);
+}
+
+.xiaohongshu-note-video-error[hidden] {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen.has-video-error .xiaohongshu-note-play {
+  display: none;
+}
+
+.xiaohongshu-note-detail-toolbar {
+  position: absolute;
+  z-index: 2;
+  top: max(16px, env(safe-area-inset-top));
+  right: 2.5cqw;
+  left: 2.5cqw;
+  display: flex;
+  height: 11cqw;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.xiaohongshu-note-detail-toolbar > span {
+  flex: 1;
+}
+
+.xiaohongshu-note-detail-toolbar button {
+  display: grid;
+  width: 10cqw;
+  height: 10cqw;
+  flex: 0 0 10cqw;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  opacity: 1;
+}
+
+.xiaohongshu-note-detail-toolbar button:disabled {
+  cursor: default;
+}
+
+.xiaohongshu-note-detail-toolbar svg {
+  width: 6.5cqw;
+  height: 6.5cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-note-play {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 16cqw;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 38%);
+  color: #fff;
+  transform: translate(-50%, -50%);
+}
+
+.xiaohongshu-note-play svg {
+  width: 7cqw;
+  height: 7cqw;
+  fill: currentColor;
+}
+
+.xiaohongshu-note-pause-icon {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen.is-playing .xiaohongshu-note-play {
+  background: transparent;
+  opacity: 0;
+}
+
+.xiaohongshu-note-detail-screen.is-playing .xiaohongshu-note-play:hover,
+.xiaohongshu-note-detail-screen.is-playing .xiaohongshu-note-play:focus-visible {
+  background: rgb(0 0 0 / 38%);
+  opacity: 1;
+}
+
+.xiaohongshu-note-detail-screen.is-playing .xiaohongshu-note-play-icon {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen.is-playing .xiaohongshu-note-pause-icon {
+  display: block;
+}
+
+.xiaohongshu-note-author {
+  position: absolute;
+  z-index: 2;
+  right: 4cqw;
+  bottom: calc(86px + 13cqh);
+  left: 4cqw;
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+}
+
+.xiaohongshu-note-avatar {
+  width: 12cqw;
+  height: 12cqw;
+  flex: 0 0 12cqw;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background-color: #d3d0c7;
+  background-image: url("assets/xiaohongshu-avatar.png");
+  background-position: center 39.4%;
+  background-repeat: no-repeat;
+  background-size: 120% auto;
+}
+
+.xiaohongshu-note-author strong {
+  overflow: hidden;
+  font-size: clamp(14px, 4.5cqw, 19px);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xiaohongshu-note-author button {
+  min-width: 18cqw;
+  height: 8.5cqw;
+  margin-left: 1cqw;
+  padding: 0 3cqw;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 20%);
+  color: #fff;
+  font-size: clamp(12px, 3.6cqw, 15px);
+  white-space: nowrap;
+}
+
+.xiaohongshu-note-title {
+  position: absolute;
+  z-index: 2;
+  right: 4cqw;
+  bottom: calc(86px + 5.5cqh);
+  left: 4cqw;
+  margin: 0;
+  font-size: clamp(17px, 5cqw, 22px);
+  line-height: 1.35;
+}
+
+.xiaohongshu-note-progress {
+  position: absolute;
+  z-index: 3;
+  right: 4.5cqw;
+  bottom: calc(86px + 2.2cqh);
+  left: 4.5cqw;
+  width: auto;
+  height: 12px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.xiaohongshu-note-progress::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #fff 0%, #fff var(--progress, 0%), rgb(255 255 255 / 48%) var(--progress, 0%), rgb(255 255 255 / 48%) 100%);
+}
+
+.xiaohongshu-note-progress::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.xiaohongshu-note-progress::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 48%);
+}
+
+.xiaohongshu-note-progress::-moz-range-progress {
+  height: 2px;
+  background: #fff;
+}
+
+.xiaohongshu-note-progress::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.xiaohongshu-note-comment-list {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  overflow: auto;
+  padding: 16px 4.5cqw;
+  scrollbar-width: none;
+}
+
+.xiaohongshu-note-comment-list::-webkit-scrollbar {
+  display: none;
+}
+
+.xiaohongshu-note-comments-drawer {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.xiaohongshu-note-comments-drawer.is-hidden {
+  display: none;
+}
+
+.xiaohongshu-note-comments-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(0 0 0 / 10%);
+}
+
+.xiaohongshu-note-comments-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: min(68cqh, 620px);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px 22px 0 0;
+  background: #19191e;
+}
+
+.xiaohongshu-note-comments-header {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4.5cqw;
+  border-bottom: 1px solid #292a30;
+}
+
+.xiaohongshu-note-comments-header h2 {
+  flex: 1;
+  margin: 0;
+  color: #e6e6e9;
+  font-size: clamp(17px, 5cqw, 21px);
+  font-weight: 550;
+}
+
+.xiaohongshu-note-comments-header button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c7c7cc;
+}
+
+.xiaohongshu-note-comments-header button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-note-comments-header button:last-child svg {
+  width: 24px;
+  height: 24px;
+}
+
+.xiaohongshu-note-comments-footer {
+  padding: 10px 4.5cqw max(26px, env(safe-area-inset-bottom));
+  border-top: 1px solid #292a30;
+  background: #19191e;
+}
+
+.xiaohongshu-note-comments-footer > button {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #29292e;
+  color: #85868e;
+  font: inherit;
+  font-size: clamp(13px, 4cqw, 16px);
+  text-align: left;
+}
+
+.xiaohongshu-note-comments-footer > button > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.xiaohongshu-note-comments-footer svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-note-comment-dock {
+  min-height: 86px;
+  padding: 8px 4.5cqw max(26px, env(safe-area-inset-bottom));
+  border-top: 1px solid #292a30;
+  background: #19191e;
+}
+
+.xiaohongshu-note-comment-dock .xiaohongshu-photo-comment-trigger {
+  width: 36%;
+  height: 46px;
+  flex: 0 0 36%;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #29292e;
+  color: #86878e;
+  text-align: left;
+}
+
+.xiaohongshu-note-comment-dock .xiaohongshu-photo-comment-trigger span {
+  display: none;
+}
+
+.xiaohongshu-note-comment-dock .xiaohongshu-note-action-count {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen .home-indicator {
+  z-index: 9;
+  background: rgb(255 255 255 / 80%);
+}
+
+.xiaohongshu-note-fullscreen-open,
+.xiaohongshu-note-fullscreen-close {
+  display: none;
+}
+
+.xiaohongshu-note-status {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-status {
+  z-index: 3;
+  top: max(10px, env(safe-area-inset-top));
+  right: 5cqw;
+  left: 5cqw;
+  display: flex;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-detail-toolbar {
+  top: max(40px, env(safe-area-inset-top));
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout > video {
+  top: 26.4cqh;
+  right: auto;
+  bottom: auto;
+  left: 0;
+  width: 100cqw;
+  height: 56.25cqw;
+  object-fit: contain;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-detail-shade {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-fullscreen-open {
+  position: absolute;
+  z-index: 4;
+  top: 54.6cqh;
+  left: 50%;
+  display: flex;
+  min-width: 84px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 6px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 999px;
+  background: #19191c;
+  color: #eee;
+  font: inherit;
+  font-size: clamp(9px, 2.7cqw, 11px);
+  transform: translateX(-50%);
+}
+
+.xiaohongshu-note-fullscreen-open svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5px;
+}
+
+.xiaohongshu-note-fullscreen-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  object-fit: contain;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-author {
+  left: 3cqw;
+  right: 3cqw;
+  gap: 2cqw;
+  bottom: 21.5cqh;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-avatar {
+  width: 12.5cqw;
+  height: 12.5cqw;
+  flex-basis: 12.5cqw;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-author strong {
+  font-size: clamp(15px, 4.3cqw, 19px);
+  font-weight: 500;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-author button {
+  min-width: 21cqw;
+  height: 8.5cqw;
+  margin-left: .5cqw;
+  padding: 0 2.5cqw;
+  font-size: clamp(12px, 3.7cqw, 14px);
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-duration {
+  font-size: clamp(15px, 4.2cqw, 18px);
+}
+
+.xiaohongshu-note-duration {
+  margin-left: auto;
+  color: rgb(255 255 255 / 86%);
+  font-size: clamp(13px, 4cqw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+
+.xiaohongshu-note-coauthor {
+  position: absolute;
+  z-index: 2;
+  bottom: 15.4cqh;
+  left: 4.5cqw;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: clamp(13px, 4cqw, 16px);
+}
+
+.xiaohongshu-note-coauthor[hidden] {
+  display: none;
+}
+
+.xiaohongshu-note-coauthor img {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.xiaohongshu-note-coauthor strong {
+  font-weight: 650;
+}
+
+.xiaohongshu-note-coauthor-link {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-coauthor {
+  left: 2cqw;
+  bottom: 16cqh;
+  gap: 7px;
+  font-size: clamp(12px, 3.3cqw, 14px);
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-coauthor img {
+  width: 22px;
+  height: 22px;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-title {
+  bottom: 11.8cqh;
+  font-size: clamp(14px, 4cqw, 17px);
+}
+
+.xiaohongshu-note-caption {
+  position: absolute;
+  z-index: 2;
+  right: 4cqw;
+  bottom: 10.4cqh;
+  left: 4cqw;
+  margin: 0;
+  color: #91aaff;
+  font-size: clamp(13px, 3.8cqw, 16px);
+  line-height: 1.3;
+}
+
+.xiaohongshu-note-caption[hidden] {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout.has-note-caption .xiaohongshu-note-copy {
+  position: absolute;
+  z-index: 2;
+  right: 4cqw;
+  bottom: 11.2cqh;
+  left: 4cqw;
+  display: flex;
+  align-items: baseline;
+  gap: 1.5cqw;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout.has-note-caption .xiaohongshu-note-title,
+.xiaohongshu-note-detail-screen.is-reference-layout.has-note-caption .xiaohongshu-note-caption {
+  position: static;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout.has-note-caption .xiaohongshu-note-title {
+  font-size: clamp(14px, 4cqw, 17px);
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout.has-note-caption .xiaohongshu-note-caption {
+  font-size: clamp(13px, 3.8cqw, 16px);
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-progress {
+  bottom: 9.5cqh;
+}
+
+.xiaohongshu-note-action {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 3px;
+}
+
+.xiaohongshu-note-action-count {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-comment-dock {
+  min-height: 68px;
+  padding: 4px 4.5cqw 8px;
+  border-top: 0;
+  background: #08080a;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-comment-trigger {
+  width: 38%;
+  flex-basis: 38%;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #29292e;
+  color: #86878e;
+  font-size: clamp(13px, 3.8cqw, 16px);
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-comment-trigger span {
+  display: inline;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-comment-actions {
+  gap: 5cqw;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-note-action-count {
+  display: none;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-action-heart,
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-action-star,
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-action-bubble {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+}
+
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-action-heart svg,
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-action-star svg,
+.xiaohongshu-note-detail-screen.is-reference-layout .xiaohongshu-photo-action-bubble svg {
+  width: 26px;
+  height: 26px;
+}
+
+.xiaohongshu-note-detail-screen.is-fullscreen > video {
+  z-index: 8;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  background: #000;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.xiaohongshu-note-detail-screen.is-fullscreen > :not(video):not(.xiaohongshu-note-fullscreen-close):not(.home-indicator) {
+  display: none !important;
+}
+
+.xiaohongshu-note-detail-screen.is-fullscreen .xiaohongshu-note-fullscreen-close {
+  position: absolute;
+  z-index: 10;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 36%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 52%);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.xiaohongshu-note-detail-screen.is-fullscreen .home-indicator {
+  display: none;
+}
+
+.xiaohongshu-photo-detail-screen {
+  background: #17171b;
+  background-image: none;
+  color: #f5f5f7;
+}
+
+.xiaohongshu-photo-detail-screen::before,
+.xiaohongshu-photo-detail-screen::after {
+  display: none;
+}
+
+.xiaohongshu-photo-detail-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 120px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.xiaohongshu-photo-detail-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.xiaohongshu-photo-detail-header {
+  display: flex;
+  height: 74px;
+  align-items: center;
+  gap: 2.2cqw;
+  margin-top: 40px;
+  padding: max(8px, env(safe-area-inset-top)) 3cqw 0;
+}
+
+.xiaohongshu-photo-detail-status {
+  z-index: 1;
+  color: #f5f5f7;
+}
+
+.xiaohongshu-photo-detail-header > button {
+  display: grid;
+  flex: 0 0 9cqw;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f5f5f7;
+}
+
+.xiaohongshu-photo-detail-header > button:first-child {
+  width: 9cqw;
+  height: 12cqw;
+}
+
+.xiaohongshu-photo-detail-header > button:first-child svg {
+  width: 7cqw;
+  height: 7cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-photo-detail-avatar {
+  width: 11cqw;
+  height: 11cqw;
+  flex: 0 0 11cqw;
+  border-radius: 50%;
+  background-color: #d3d0c7;
+  background-image: url("assets/xiaohongshu-avatar.png");
+  background-position: center 39.4%;
+  background-repeat: no-repeat;
+  background-size: 120% auto;
+}
+
+.xiaohongshu-photo-detail-header > strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: clamp(14px, 4.8cqw, 20px);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xiaohongshu-photo-detail-header .xiaohongshu-photo-following {
+  width: 20cqw;
+  height: 9cqw;
+  flex: 0 0 20cqw;
+  border: 1px solid #42434a;
+  border-radius: 999px;
+  color: #e2e2e6;
+  font-size: clamp(13px, 4.2cqw, 18px);
+}
+
+.xiaohongshu-photo-detail-header .xiaohongshu-photo-share {
+  width: 10cqw;
+  height: 12cqw;
+  flex-basis: 10cqw;
+}
+
+.xiaohongshu-photo-share svg {
+  width: 7.5cqw;
+  height: 7.5cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-photo-detail-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  background: #111219;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xiaohongshu-photo-detail-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.xiaohongshu-photo-detail-pagination {
+  display: flex;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.xiaohongshu-photo-detail-pagination button {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c6c6ca;
+}
+
+.xiaohongshu-photo-detail-pagination button.is-current {
+  background: #ff2442;
+}
+
+.xiaohongshu-photo-detail-pagination button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.xiaohongshu-photo-detail-info {
+  padding: 0 4.5cqw;
+}
+
+.xiaohongshu-photo-detail-info h1 {
+  margin: 15px 0 0;
+  font-size: clamp(18px, 5cqw, 22px);
+  font-weight: 450;
+  line-height: 1.3;
+}
+
+.xiaohongshu-photo-detail-info.is-compact-title h1 {
+  font-size: clamp(16px, 4.2cqw, 18px);
+}
+
+.xiaohongshu-photo-detail-caption {
+  margin: 8px 0 0;
+  color: #78a9e8;
+  font-size: clamp(13px, 3.8cqw, 16px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#toggleXiaohongshuPhotoTranslation {
+  display: block;
+  margin-top: 21px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #78a9e8;
+  font-size: clamp(12px, 3.4cqw, 14px);
+  line-height: 1.4;
+}
+
+#toggleXiaohongshuPhotoTranslation.is-hidden {
+  display: none;
+}
+
+.xiaohongshu-photo-detail-info.has-translation time {
+  margin-top: 18px;
+}
+
+.xiaohongshu-photo-detail-info time {
+  display: block;
+  margin-top: 8px;
+  color: #909198;
+  font-size: clamp(13px, 3.8cqw, 16px);
+}
+
+.xiaohongshu-photo-comments {
+  margin: 18px 4.5cqw 0;
+  padding-top: 14px;
+  border-top: 1px solid #292a30;
+}
+
+.xiaohongshu-photo-comments h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #e6e6e9;
+  font-size: clamp(16px, 5cqw, 21px);
+  font-weight: 550;
+}
+
+.xiaohongshu-photo-comments h2 button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c7c7cc;
+}
+
+.xiaohongshu-photo-comments h2 svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-photo-comment-list {
+  display: grid;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.xiaohongshu-photo-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.xiaohongshu-photo-comment-avatar {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  background-color: #d3d0c7;
+  background-image: url("assets/xiaohongshu-avatar.png");
+  background-position: center 39.4%;
+  background-repeat: no-repeat;
+  background-size: 120% auto;
+}
+
+.xiaohongshu-photo-comment-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.xiaohongshu-photo-comment-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 25px;
+  color: #888990;
+  font-size: clamp(14px, 4.2cqw, 18px);
+}
+
+.xiaohongshu-photo-comment-author > span:last-child {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #2a1c22;
+  color: #f04e69;
+  font-size: 12px;
+}
+
+.xiaohongshu-photo-comment-content > p {
+  margin: 4px 0 8px;
+  color: #e2e2e6;
+  font-size: clamp(16px, 4.8cqw, 20px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.xiaohongshu-photo-comment-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #85868e;
+  font-size: clamp(13px, 4cqw, 17px);
+}
+
+.xiaohongshu-photo-comment-like {
+  margin-left: auto;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #a7a8af;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.xiaohongshu-photo-comment-dock {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  min-height: 86px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4.5cqw max(26px, env(safe-area-inset-bottom));
+  border-top: 1px solid #292a30;
+  background: #19191e;
+}
+
+.xiaohongshu-photo-comment-trigger {
+  display: flex;
+  width: 36%;
+  height: 46px;
+  flex: 0 0 36%;
+  align-items: center;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #29292e;
+  color: #86878e;
+  text-align: left;
+}
+
+.xiaohongshu-photo-comment-trigger svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7px;
+}
+
+.xiaohongshu-photo-comment-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  color: #e1e1e5;
+  font-size: clamp(11px, 3.2cqw, 14px);
+  white-space: nowrap;
+}
+
+.xiaohongshu-photo-action-heart {
+  display: grid;
+  width: 26px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d5d5da;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xiaohongshu-photo-action-heart svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-photo-action-heart.is-liked {
+  color: #ff174d;
+}
+
+.xiaohongshu-photo-action-heart.is-liked svg {
+  fill: currentColor;
+}
+
+.xiaohongshu-photo-action-star,
+.xiaohongshu-photo-action-bubble {
+  display: grid;
+  width: 26px;
+  height: 28px;
+  flex: 0 0 26px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d5d5da;
+  line-height: 1;
+}
+
+.xiaohongshu-photo-action-bubble {
+  appearance: none;
+  cursor: pointer;
+}
+
+.xiaohongshu-photo-action-star svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-photo-action-bubble svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-photo-comment-modal {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.xiaohongshu-photo-comment-modal.is-hidden {
+  display: none;
+}
+
+.xiaohongshu-photo-comment-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(0 0 0 / 58%);
+}
+
+.xiaohongshu-photo-comment-sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 14px 6cqw max(26px, env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  background: #19191e;
+}
+
+.xiaohongshu-photo-comment-input-label {
+  display: block;
+  margin: 0 0 9px 4px;
+  color: #c5c5ca;
+  font-size: 12px;
+}
+
+.xiaohongshu-photo-mention-picker {
+  display: flex;
+  min-height: 102px;
+  align-items: flex-start;
+  padding: 8px 10px 12px;
+}
+
+.xiaohongshu-photo-mention-picker.is-hidden {
+  display: none;
+}
+
+.xiaohongshu-photo-mention-option {
+  display: flex;
+  width: 76px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #dedee3;
+  font: inherit;
+  font-size: 13px;
+}
+
+.xiaohongshu-photo-mention-avatar {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+}
+
+.xiaohongshu-photo-mention-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.xiaohongshu-photo-mention-check {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ff2442;
+  color: #fff;
+}
+
+.xiaohongshu-photo-mention-check svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5px;
+}
+
+.xiaohongshu-photo-mention-option.is-selected .xiaohongshu-photo-mention-avatar img {
+  opacity: .58;
+}
+
+.xiaohongshu-photo-mention-option.is-selected .xiaohongshu-photo-mention-check {
+  display: grid;
+}
+
+.xiaohongshu-photo-comment-editor {
+  display: block;
+  width: 100%;
+  min-height: 98px;
+  max-height: 35vh;
+  overflow-y: auto;
+  padding: 14px;
+  border: 0;
+  border-radius: 20px;
+  outline: none;
+  background: #27272c;
+  color: #f3f3f5;
+  font-size: clamp(15px, 4cqw, 17px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  caret-color: #ff2442;
+}
+
+.xiaohongshu-photo-comment-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #74757c;
+  pointer-events: none;
+}
+
+.xiaohongshu-photo-comment-mention {
+  color: #8db9f1;
+}
+
+.xiaohongshu-photo-comment-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.xiaohongshu-photo-comment-tool-buttons {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(6px, 2.4cqw, 10px);
+  color: #a4a4ab;
+}
+
+.xiaohongshu-photo-comment-tool-buttons button {
+  display: grid;
+  width: 22px;
+  height: 26px;
+  flex: 0 0 22px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.xiaohongshu-photo-comment-tool-buttons svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.xiaohongshu-photo-comment-tool-buttons svg text {
+  fill: currentColor;
+  stroke: none;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#sendXiaohongshuPhotoComment {
+  min-width: 70px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #ff2442;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+#sendXiaohongshuPhotoComment:disabled {
+  background: #59212b;
+  color: #8c7378;
+}
+
+.xiaohongshu-photo-detail-screen .home-indicator {
+  z-index: 5;
+  background: rgb(255 255 255 / 70%);
+}
+
+.recorder-screen {
+  color: #111;
+  background: #fff;
+  background-image: none;
+}
+
+.app-icon[data-app="recorder"] {
+  cursor: pointer;
+}
+
+.recorder-screen::before {
+  background: transparent;
+}
+
+.recorder-screen .status-icons svg {
+  fill: #111;
+  stroke: #111;
+}
+
+.recorder-screen .battery-icon .battery-charge {
+  fill: #111;
+}
+
+.recorder-header {
+  position: absolute;
+  z-index: 1;
+  top: max(45px, calc(env(safe-area-inset-top) + 32px));
+  right: 16px;
+  left: 16px;
+  display: flex;
+  height: 38px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recorder-back-button,
+.recorder-edit-button {
+  display: grid;
+  min-width: 40px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1687c5;
+  cursor: pointer;
+}
+
+.recorder-back-button svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.6px;
+}
+
+.recorder-edit-button {
+  font-size: 15px;
+}
+
+.recorder-scroll {
+  position: absolute;
+  top: 91px;
+  right: 0;
+  bottom: 116px;
+  left: 0;
+  overflow: auto;
+  padding: 0 16px 18px;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.recorder-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.recorder-heading {
+  margin: 0 0 16px;
+  color: #111;
+  font-size: clamp(29px, 9.2cqw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.recorder-player {
+  padding: 5px 0 17px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.recorder-player-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.recorder-player-title h2 {
+  margin: 0 0 3px;
+  color: #111;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.recorder-player-title p {
+  margin: 0;
+  color: #8e8e93;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.recorder-more-button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  margin: -2px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1687c5;
+}
+
+.recorder-more-button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8px;
+}
+
+.recorder-more-button svg circle:not(:first-child) {
+  fill: currentColor;
+  stroke: none;
+}
+
+.recorder-progress {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.recorder-progress::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #929297 var(--recorder-progress, 0%), #dedee0 var(--recorder-progress, 0%));
+}
+
+.recorder-progress::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: #dedee0;
+}
+
+.recorder-progress::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: #929297;
+}
+
+.recorder-progress::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  margin-top: -3px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #929297;
+}
+
+.recorder-progress::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #929297;
+}
+
+.recorder-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -1px;
+  color: #8e8e93;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.recorder-controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  margin-top: 21px;
+}
+
+.recorder-secondary-control,
+.recorder-play-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1485c5;
+  cursor: pointer;
+}
+
+.recorder-secondary-control {
+  width: 34px;
+  height: 38px;
+}
+
+.recorder-secondary-control svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.recorder-secondary-control svg text {
+  fill: currentColor;
+  stroke: none;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.recorder-play-button {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  color: #050505;
+}
+
+.recorder-play-button svg {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 35px;
+  height: 35px;
+  fill: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.recorder-play-button svg[hidden] {
+  display: none;
+}
+
+.recorder-delete-control {
+  color: #1687c5;
+}
+
+.recorder-playback-message {
+  min-height: 0;
+  margin: 0;
+  color: #c62828;
+  font-size: 12px;
+}
+
+.recorder-playback-message:not(:empty) {
+  min-height: 18px;
+  margin-top: 8px;
+}
+
+.recorder-list {
+  border-top: 1px solid #e5e5e5;
+}
+
+.recorder-item {
+  display: flex;
+  width: 100%;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border: 0;
+  border-bottom: 1px solid #e5e5e5;
+  background: transparent;
+  color: #111;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recorder-item-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.recorder-item-copy strong {
+  overflow: hidden;
+  color: #111;
+  font-size: 17px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recorder-item-copy span,
+.recorder-item-duration {
+  color: #8e8e93;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.recorder-item-duration {
+  flex: 0 0 auto;
+}
+
+.recorder-record-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  height: 116px;
+  place-items: center;
+  padding-bottom: 20px;
+  background: #f2f1f7;
+}
+
+.recorder-record-button {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  padding: 0;
+  border: 3px solid #a1a1a6;
+  border-radius: 50%;
+  background: #f7f7fa;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.recorder-record-button span {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ff302f;
+}
+
+.recorder-audio {
+  display: none;
+}
+
+.music-screen {
+  background:
+    linear-gradient(180deg, rgba(49, 27, 20, .18), rgba(18, 18, 18, .92)),
+    #2a2928;
+}
+
+.music-screen::before {
+  background: rgba(18, 18, 18, .1);
+}
+
+.wechat-screen {
+  background: #ededed;
+  color: #111;
+  overflow: hidden;
+}
+
+.wechat-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.wechat-status-bar {
+  color: #222;
+  right: 14px;
+  left: 14px;
+  top: 8px;
+  z-index: 7;
+}
+.wechat-status-bar .status-icons svg,
+.wechat-status-bar .status-icons svg * {
+  fill: #222;
+  stroke: #222;
+}
+.wechat-screen:has(.wechat-moments.is-active) .wechat-status-bar {
+  color: #fff;
+}
+.wechat-screen:has(.wechat-moments.is-active) .wechat-status-bar .status-icons svg,
+.wechat-screen:has(.wechat-moments.is-active) .wechat-status-bar .status-icons svg * {
+  fill: #fff;
+  stroke: #fff;
+}
+
+.wechat-status-mask {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7.5%;
+  background: #ededed;
+}
+.wechat-screen:has(.wechat-moments.is-active) .wechat-status-mask {
+  background: transparent;
+}
+
+.wechat-status-mask::after {
+  position: absolute;
+  z-index: 6;
+  top: 10px;
+  left: 50%;
+  width: 104px;
+  height: 30px;
+  border-radius: 20px;
+  background: #050505;
+  content: "";
+  transform: translateX(-50%);
+}
+.wechat-status-bar .wifi-icon {
+  height: 14px;
+  width: 22px;
+}
+.wechat-status-bar .wifi-icon path {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wechat-status-bar .wifi-icon circle {
+  fill: #111;
+  stroke: none;
+}
+
+.wechat-view {
+  display: none;
+  position: absolute;
+  inset: 0 0 68px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.wechat-view.is-active { display: block; }
+
+.wechat-full-reference {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: top center;
+}
+
+.wechat-chats-page {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+.wechat-chats-titlebar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6.5%;
+  height: 7.5%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0 4%;
+  color: #222;
+  background: #ededed;
+}
+.wechat-back-button {
+  position: absolute;
+  z-index: 2;
+  left: 3.5%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #222;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.wechat-back-button svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.wechat-chats-titlebar strong {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 400;
+}
+.wechat-chats-actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wechat-chats-actions svg {
+  width: 21px;
+  height: 21px;
+  color: #222;
+  stroke-width: 1.45;
+}
+.wechat-chat-row-custom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14%;
+  height: 10.5%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 3.8%;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  width: 100%;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  text-align: left;
+}
+
+.wechat-discover-page {
+  position: absolute;
+  inset: 0 0 15%;
+  background: #fff;
+  color: #111;
+}
+.wechat-discover-list-reference {
+  position: absolute;
+  top: 14%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+.wechat-moments-reference-hotspot {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 14%;
+  width: 100%;
+  height: 8%;
+  border: 0;
+  background: transparent;
+}
+.wechat-discover-list-custom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14%;
+  bottom: 0;
+  overflow: hidden;
+  background: #fff;
+  padding-top: 8px;
+}
+.wechat-discover-list-custom button {
+  width: 100%;
+  height: 58px;
+  display: grid;
+  grid-template-columns: 44px 1fr 24px;
+  align-items: center;
+  margin: 0 0 8px;
+  padding: 0 14px;
+  border: 0;
+  background: #fff;
+  color: #111;
+  text-align: left;
+  font-size: 18px;
+}
+.wechat-discover-list-custom button img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.wechat-discover-list-custom button b {
+  color: #aaa;
+  font-size: 24px;
+  font-weight: 300;
+  text-align: right;
+}
+
+.wechat-contacts-page {
+  position: absolute;
+  inset: 0 0 15%;
+  background: #fff;
+  color: #111;
+  overflow: hidden;
+}
+.wechat-contacts-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14%;
+  bottom: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.wechat-contacts-list > div {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 17px;
+  background: #fff;
+}
+.wechat-contacts-list > div img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.wechat-contacts-list p {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 16px;
+  color: #777;
+  background: #ededed;
+  font-size: 13px;
+}
+.wechat-contacts-list .wechat-contacts-star {
+  height: 58px;
+  border-bottom: 0;
+}
+.wechat-contacts-list .wechat-contacts-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 5px;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.wechat-contacts-list .wechat-contacts-remark {
+  width: auto;
+  max-width: 170px;
+  height: 40px;
+  object-fit: contain;
+}
+.wechat-chat-avatar-custom {
+  width: 58px;
+  height: 58px;
+  border-radius: 5px;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.wechat-chat-remark-custom {
+  height: 48px;
+  max-width: 180px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.wechat-conversation {
+  inset: 0 !important;
+  background: #fff;
+}
+.wechat-conversation-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: url("assets/wechat/960586f6bd88653b00d337984d9adc6f.jpg") center / cover no-repeat;
+}
+.wechat-conversation-header {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 8.5%;
+  height: 7.5%;
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  padding: 0 2%;
+  background: #fff;
+  color: #111;
+}
+.wechat-conversation-header .wechat-conversation-back {
+  justify-self: start;
+  padding-left: 2px;
+}
+.wechat-conversation-header .wechat-conversation-remark {
+  grid-column: 2;
+  justify-self: center;
+  height: 30px;
+  max-width: 120px;
+  object-fit: contain;
+}
+.wechat-conversation-header span {
+  grid-column: 3;
+  justify-self: end;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+.wechat-conversation-back,
+.wechat-conversation-back-bubble {
+  border: 0;
+  background: transparent;
+  color: #111;
+  font-size: 34px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+.wechat-conversation-title {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 1%;
+  height: 7.5%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 3.5%;
+  background: #fff;
+  color: #111;
+}
+.wechat-conversation-count {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee;
+  font-size: 16px;
+}
+.wechat-conversation-title img {
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  object-fit: contain;
+}
+.wechat-conversation-messages {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 16%;
+  bottom: 76px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 12px 14px 18px;
+}
+.wechat-conversation-messages::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.wechat-conversation-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.wechat-conversation-message img {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.wechat-conversation-message span {
+  max-width: 68%;
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: #fff;
+  color: #111;
+  font-size: 18px;
+  line-height: 1.25;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 8%);
+}
+.wechat-conversation-message .wechat-suffix-emoji {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  margin: 0 0 0 2px;
+  padding: 0;
+  background: #fff;
+  box-shadow: none;
+  object-fit: contain;
+  vertical-align: -0.18em;
+}
+.wechat-conversation-message.outgoing {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+.wechat-conversation-message.outgoing > img {
+  margin-left: 6px;
+}
+.wechat-conversation-message.outgoing .wechat-conversation-sticker {
+  margin-left: 6px;
+  margin-right: 2px;
+}
+.wechat-conversation-message.incoming .wechat-conversation-sticker {
+  margin-left: 6px;
+}
+.wechat-conversation-message.sticker-only {
+  align-items: center;
+}
+.wechat-conversation-crop {
+  width: 104px;
+  height: 104px;
+  flex: 0 0 104px;
+  display: block;
+  border-radius: 4px;
+  background-image: url("assets/wechat/db561-reference.jpg");
+  background-repeat: no-repeat;
+  background-size: 720px 2048px;
+}
+.wechat-conversation-crop.jerry {
+  background-position: -418px -500px;
+}
+.wechat-conversation-crop.video {
+  width: 150px;
+  height: 150px;
+  flex-basis: 150px;
+  background-position: -110px -1320px;
+  background-size: 720px 2048px;
+}
+.wechat-conversation-message.outgoing span {
+  background: #95ec69;
+}
+.wechat-conversation-message .wechat-conversation-sticker {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.wechat-conversation-message .wechat-conversation-sticker.video-cover {
+  width: 180px;
+  height: auto;
+  max-height: 180px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  transform: translateX(10px);
+}
+.wechat-conversation-toolbar {
+  position: absolute;
+  z-index: 24;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 8px 10px;
+  background: #f7f7f7;
+  font-size: 24px;
+}
+.wechat-conversation-toolbar button {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  aspect-ratio: 1;
+  border: 0;
+  background: transparent;
+  color: #333;
+  font-size: 28px;
+  line-height: 42px;
+  padding: 0;
+}
+.wechat-conversation-toolbar button img {
+  width: 34px;
+  height: 34px;
+  display: block;
+  margin: auto;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: normal;
+}
+.wechat-conversation-plus {
+  display: block;
+}
+.wechat-conversation-toolbar.has-text .wechat-conversation-plus,
+.wechat-conversation-toolbar.has-text .wechat-conversation-emoji {
+  display: none;
+}
+.wechat-conversation-toolbar.has-text .wechat-conversation-send {
+  display: block;
+}
+.wechat-conversation-input-wrap {
+  position: relative;
+  min-width: 0;
+  height: 48px;
+  flex: 1 1 auto;
+  margin: 0 8px;
+}
+.wechat-conversation-input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #d8d8d8;
+  border-radius: 5px;
+  background: #fff;
+  box-sizing: border-box;
+  padding: 0 42px 0 10px;
+  font-size: 16px;
+  outline: none;
+}
+.wechat-conversation-input-wrap .wechat-conversation-mic {
+  position: absolute;
+  right: 2px;
+  top: 3px;
+  width: 42px;
+  height: 42px;
+  color: #777;
+  line-height: 42px;
+}
+.wechat-conversation-input-wrap .wechat-conversation-mic img {
+  width: 26px;
+  height: 26px;
+  background: transparent;
+}
+.wechat-conversation-send {
+  display: none;
+  width: 64px !important;
+  flex-basis: 64px !important;
+  border-radius: 5px;
+  background: #07c160 !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  line-height: 42px;
+}
+.wechat-conversation-toolbar.has-text .wechat-conversation-emoji {
+  display: none;
+}
+.wechat-conversation-toolbar.has-text .wechat-conversation-send {
+  display: block;
+}
+.wechat-reference-nav.is-hidden {
+  display: none;
+}
+
+.wechat-header-cleaner {
+  position: absolute;
+  z-index: 5;
+  top: 7.8%;
+  left: 0;
+  right: 0;
+  height: 7%;
+  background: #ededed;
+}
+.wechat-header-strip {
+  position: absolute;
+  z-index: 6;
+  top: 7.9%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.wechat-chats-overlay,
+.wechat-contact-overlay {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  background: #fff;
+}
+.wechat-chats-overlay {
+  top: 14.8%;
+  bottom: 8.5%;
+}
+.wechat-only-chat {
+  height: 8.5%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 3.8%;
+  background: #fff;
+}
+.wechat-only-chat > img:first-child {
+  width: 10.5%;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.wechat-only-chat-name {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.wechat-contact-overlay {
+  top: 8.8%;
+  bottom: 15.2%;
+  background: #fff;
+  overflow: hidden;
+}
+.wechat-contact-overlay::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22%;
+  background: #fff;
+}
+.wechat-contact-overlay::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 31%;
+  background: #fff;
+  z-index: 1;
+  pointer-events: none;
+}
+.wechat-only-star-contact {
+  position: absolute;
+  z-index: 2;
+  left: 3.8%;
+  right: 0;
+  top: 61%;
+  height: 9%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+}
+.wechat-only-star-contact > img:first-child {
+  width: 10.5%;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.wechat-only-star-contact .wechat-only-chat-name {
+  height: 40px;
+  max-width: 170px;
+  object-fit: contain;
+}
+
+.wechat-contact-entry-list {
+  background: #fff;
+}
+.wechat-contact-entry-list div {
+  height: 7.1%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 3.8%;
+  border-bottom: 1px solid #eee;
+  font-size: 17px;
+}
+.wechat-contact-entry-list img,
+.wechat-enterprise-overlay-row img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  object-position: center;
+}
+.wechat-enterprise-overlay-label,
+.wechat-star-overlay-label {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 3.8%;
+  color: #777;
+  background: #ededed;
+  font-size: 13px;
+}
+.wechat-enterprise-overlay-row {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 3.8%;
+  background: #fff;
+  font-size: 17px;
+}
+
+.wechat-chats,
+.wechat-contacts,
+.wechat-discover,
+.wechat-profile,
+.wechat-moments {
+  inset: 0 !important;
+}
+
+.wechat-screen.is-wechat-reference .wechat-status-bar,
+.wechat-screen.is-wechat-reference > .wechat-tabbar {
+  display: flex;
+}
+
+.wechat-moments-hotspot {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 7.5%;
+  width: 100%;
+  height: 6.5%;
+  border: 0;
+  background: transparent;
+}
+
+.wechat-reference-tab-hotspots {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 15%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.wechat-reference-tab-hotspots button { border: 0; background: transparent; }
+
+.wechat-reference-nav {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  height: 64px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #ededed;
+  border-top: 1px solid #d8d8d8;
+}
+.wechat-bottom-band {
+  position: absolute;
+  z-index: 22 !important;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20px !important;
+  background: #ededed !important;
+  border: 0 !important;
+}
+.wechat-reference-nav button {
+  border: 0;
+  background: transparent;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 2px 0 1px;
+}
+.wechat-reference-nav button svg {
+  width: 30px;
+  height: 30px;
+}
+.wechat-reference-nav button small {
+  height: 14px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+}
+.wechat-reference-nav button.is-active {
+  color: #07c160;
+}
+
+.wechat-profile-overlays { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.wechat-profile-reference {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.wechat-profile-original-cover {
+  position: absolute;
+  z-index: 2;
+  left: 5.5%;
+  top: 10.5%;
+  width: 72%;
+  height: 15%;
+  background: #fff;
+}
+.wechat-profile-new-avatar {
+  position: absolute;
+  z-index: 3;
+  left: 5.5%;
+  top: 10.8%;
+  width: 15.5%;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  object-fit: cover;
+  background: #fff;
+}
+.wechat-profile-new-name {
+  position: absolute;
+  z-index: 3;
+  left: 24%;
+  top: 11.2%;
+  height: 5%;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: #111;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  padding-right: 12px;
+}
+.wechat-profile-new-id {
+  position: absolute;
+  z-index: 3;
+  left: 24%;
+  top: 17.2%;
+  height: 4%;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: #777;
+  font-size: 15px;
+  padding-right: 12px;
+}
+.wechat-profile-avatar-cover {
+  position: absolute;
+  left: 6.5%;
+  top: 3%;
+  width: 15%;
+  aspect-ratio: 1;
+  background: #fff;
+}
+.wechat-profile-avatar-overlay {
+  position: absolute;
+  z-index: 3;
+  left: 6.5%;
+  top: 10.5%;
+  width: 15.5%;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.wechat-profile-top-cleaner {
+  position: absolute;
+  z-index: 2;
+  top: 8.8%;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: #fff;
+}
+.wechat-profile-name-overlay {
+  position: absolute;
+  z-index: 3;
+  left: 26%;
+  top: 11%;
+  height: 4.5%;
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 400;
+  background: #fff;
+  padding-right: 8px;
+}
+.wechat-profile-id-overlay {
+  position: absolute;
+  z-index: 3;
+  left: 26%;
+  top: 16%;
+  height: 3.5%;
+  display: flex;
+  align-items: center;
+  color: #777;
+  background: #fff;
+  font-size: 14px;
+  padding-right: 8px;
+}
+.messages-screen {
+  background: #fff;
+  color: #111;
+  overflow: hidden;
+}
+.messages-screen::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54px;
+  background: #fff;
+}
+.messages-status-bar {
+  z-index: 8;
+  color: #111;
+  top: 8px;
+}
+.messages-status-bar .status-icons svg,
+.messages-status-bar .status-icons svg * {
+  fill: #111;
+  stroke: #111;
+}
+.messages-header {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 54px;
+  height: 58px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: 0 12px;
+  background: #fff;
+}
+.messages-header strong {
+  grid-column: 2;
+  justify-self: start;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+}
+.messages-header button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #007aff;
+}
+.messages-header .messages-back {
+  position: static;
+  grid-column: 1;
+  font-size: 34px;
+  text-align: left;
+}
+.messages-header .messages-menu {
+  grid-column: 3;
+  justify-self: end;
+  color: #111;
+  font-size: 24px;
+}
+.messages-reference-mask {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 112px;
+  bottom: 9%;
+  background: #fff;
+}
+.messages-row {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 112px;
+  height: 86px;
+  display: grid;
+  grid-template-columns: 58px 1fr 22px;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  padding: 8px 18px;
+  text-align: left;
+}
+.messages-row img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.messages-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.messages-row strong {
+  font-size: 18px;
+}
+.messages-row small {
+  color: #777;
+  font-size: 13px;
+}
+.messages-row > span {
+  color: #bbb;
+  font-size: 24px;
+}
+.messages-bottom-reference {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  background: url("assets/messages-bottom-reference.png") center / 100% auto no-repeat;
+}
+.messages-chat-screen {
+  background: #f7f7f7;
+  color: #111;
+  overflow: hidden;
+}
+.messages-chat-screen::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 38px;
+  background: #fff;
+}
+.messages-chat-status-bar {
+  z-index: 8;
+  color: #111;
+  top: 8px;
+}
+.messages-chat-status-bar .status-icons svg,
+.messages-chat-status-bar .status-icons svg * {
+  fill: #111;
+  stroke: #111;
+}
+.messages-chat-header {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 38px;
+  height: 118px;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+  text-align: center;
+}
+.messages-chat-back,
+.messages-chat-video {
+  border: 0;
+  background: transparent;
+  color: #007aff;
+  font-size: 34px;
+  align-self: start;
+  margin-top: 4px;
+  padding: 0;
+}
+.messages-chat-back {
+  width: 34px;
+  height: 34px;
+  background: url("assets/messages-chat-back.png") center / contain no-repeat;
+  font-size: 0;
+}
+.messages-chat-video {
+  width: 38px;
+  height: 34px;
+  background: url("assets/messages-chat-video.png") center / contain no-repeat;
+  color: transparent;
+  font-size: 0;
+}
+.messages-chat-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+}
+.messages-chat-contact > img:first-child {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.messages-chat-name {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  margin-top: -2px;
+}
+.messages-chat-contact span {
+  position: absolute;
+  top: 91px;
+  left: calc(50% + 24px);
+  color: #777;
+  font-size: 18px;
+}
+.messages-chat-log {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 156px;
+  bottom: 70px;
+  padding: 10px 18px;
+  background: #f7f7f7;
+}
+.messages-chat-date {
+  color: #777;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.35;
+  margin-bottom: 26px;
+}
+.messages-chat-bubble {
+  width: fit-content;
+  max-width: 72%;
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 18px;
+  line-height: 1.15;
+}
+.messages-chat-bubble.incoming {
+  background: #fff;
+  color: #111;
+  border: 1px solid #dedede;
+}
+.messages-chat-bubble.outgoing {
+  margin-left: auto;
+  background: #007aff;
+  color: #fff;
+}
+.messages-chat-compose {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58px;
+  display: grid;
+  grid-template-columns: 42px 1fr 42px;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: #f7f7f7;
+  border-top: 1px solid #ddd;
+}
+.messages-chat-plus,
+.messages-chat-send,
+.messages-chat-mic {
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #555;
+  font-size: 24px;
+  padding: 0;
+}
+.messages-chat-send {
+  display: none;
+  color: #fff;
+  background: #007aff;
+  border-radius: 18px;
+  font-size: 14px;
+}
+.messages-chat-mic {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 22px;
+}
+.messages-chat-send {
+  grid-column: 3;
+  grid-row: 1;
+}
+.messages-chat-compose.has-text .messages-chat-send {
+  display: block;
+}
+.messages-chat-compose.has-text .messages-chat-mic {
+  display: none;
+}
+.messages-chat-input {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #bbb;
+  border-radius: 21px;
+  background: #fff;
+  padding: 0 12px;
+  font-size: 15px;
+  outline: none;
+}
+.phone-screen {
+  background: #fff;
+  color: #111;
+}
+.phone-status-bar {
+  z-index: 8;
+  color: #111;
+  top: 8px;
+}
+.phone-status-bar .status-icons svg,
+.phone-status-bar .status-icons svg * {
+  fill: #111;
+  stroke: #111;
+}
+.phone-recents {
+  position: absolute;
+  inset: 0 0 78px;
+  overflow: hidden;
+  background: #fff;
+  padding: 48px 18px 0;
+}
+.phone-recents h1 {
+  margin: 8px 0 12px 28px;
+  font-size: 30px;
+  line-height: 1;
+}
+.phone-back {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  top: 46px;
+  width: 28px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: #007aff;
+  font-size: 34px;
+  line-height: 28px;
+  padding: 0;
+  text-align: left;
+}
+.phone-contact-row {
+  height: 74px;
+  display: grid;
+  grid-template-columns: 58px 1fr 30px;
+  align-items: center;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+.phone-contact-row img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.phone-contact-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.phone-contact-row strong {
+  font-size: 18px;
+  font-weight: 400;
+}
+.phone-contact-row .phone-name-emoji {
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  object-fit: contain;
+}
+.phone-contact-row small {
+  color: #777;
+  font-size: 12px;
+}
+.phone-contact-row > span {
+  color: #007aff;
+  font-size: 18px;
+  text-align: right;
+}
+.phone-tabbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+.phone-tabbar button {
+  border: 0;
+  background: transparent;
+  color: #777;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 0;
+  font-size: 22px;
+}
+.phone-tabbar button img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  background: transparent;
+}
+.phone-tabbar button small {
+  font-size: 10px;
+  color: inherit;
+}
+.phone-tabbar button.is-active {
+  color: #007aff;
+}
+.wechat-profile-status-strip {
+  position: absolute;
+  z-index: 6;
+  left: 26%;
+  top: 21.5%;
+  width: 68%;
+  height: 6.5%;
+  object-fit: contain;
+  object-position: left center;
+  background: #fff;
+}
+
+.wechat-moments-page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: #fff;
+  color: #111;
+}
+.wechat-moments-page::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.wechat-moments-header {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: 8px 10px 0;
+  color: #fff;
+  background: transparent;
+  opacity: 1;
+}
+.wechat-moments-back {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 34px;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+}
+.wechat-moments-search {
+  display: none;
+}
+.wechat-moments-camera {
+  display: none;
+}
+.wechat-moments-cover {
+  position: relative;
+  height: 320px;
+  overflow: visible;
+  background: #d9d9d9;
+}
+.wechat-moments-cover > img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.wechat-moments-cover strong {
+  position: absolute;
+  right: 88px;
+  bottom: 5px;
+  color: #fff;
+  font-size: 22px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 60%);
+}
+.wechat-moments-avatar {
+  position: absolute;
+  right: 18px;
+  bottom: -20px;
+  width: 58px;
+  height: 58px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 0;
+}
+.wechat-moments-content {
+  background: #fff;
+}
+.wechat-moments-pinned {
+  height: 130px;
+  display: grid;
+  grid-template-columns: 75px 1fr 24px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  font-size: 18px;
+}
+.wechat-moments-pinned > strong {
+  padding-left: 18px;
+  font-weight: 400;
+}
+.wechat-moments-top-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.wechat-moments-top-grid img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.wechat-moments-next {
+  border: 0;
+  background: transparent;
+  color: #bbb;
+  font-size: 28px;
+  cursor: pointer;
+}
+.wechat-moments-detail {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  display: none;
+  overflow-y: auto;
+  background: #fff;
+}
+.wechat-moments-detail.is-active {
+  display: block;
+}
+.wechat-moments-detail-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: 64px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: 10px 12px 0;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  text-align: center;
+}
+.wechat-moments-detail-back {
+  border: 0;
+  background: transparent;
+  font-size: 34px;
+  text-align: left;
+}
+.wechat-moments-detail-header strong {
+  grid-column: 2;
+  font-size: 18px;
+  font-weight: 400;
+}
+.wechat-moments-detail-list {
+  padding: 12px 12px 24px;
+}
+.wechat-moments-detail-row {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+.wechat-moments-detail-date strong {
+  font-size: 22px;
+  font-weight: 400;
+}
+.wechat-moments-detail-date small {
+  margin-left: 3px;
+  color: #777;
+  font-size: 11px;
+}
+.wechat-moments-detail-main img {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  object-fit: cover;
+  border-radius: 3px;
+  margin: 0;
+}
+.wechat-moments-detail-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.wechat-moments-detail-main p {
+  margin: 0;
+  padding-top: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+.wechat-moments-today {
+  min-height: 330px;
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  padding-top: 22px;
+  font-size: 18px;
+}
+.wechat-moments-today > strong {
+  padding-left: 18px;
+  font-weight: 400;
+}
+.wechat-moments-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 82px);
+  gap: 14px;
+}
+.wechat-moments-actions button {
+  height: 82px;
+  border: 0;
+  background: transparent;
+  color: #777;
+}
+.wechat-moments-actions button::before {
+  content: "";
+  display: none;
+}
+.wechat-moments-actions span { display: none; }
+.wechat-moments-actions button:first-child {
+  background: url("assets/wechat/moments-post-grey.png") center / contain no-repeat;
+}
+.wechat-moments-actions button:last-child {
+  background: url("assets/wechat/moments-private-grey.png") center / contain no-repeat;
+}
+.wechat-moments-actions small {
+  display: none;
+}
+.wechat-moments-today p {
+  grid-column: 1 / 3;
+  color: #aaa;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 90px;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+.wechat-moments-today p span {
+  color: #6a86a8;
+  line-height: 28px;
+}
+.wechat-header-actions { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: 12px; font-size: 22px; }
+.wechat-header-actions b { font-weight: 400; }
+.wechat-header-actions svg {
+  width: 22px;
+  height: 22px;
+  color: #111;
+}
+.wechat-header-search,
+.wechat-header-add {
+  display: block;
+}
+.wechat-back {
+  grid-column: 1;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.wechat-back svg { width: 26px; height: 26px; fill: none; stroke: #111; stroke-width: 2; }
+
+.wechat-chat-row {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+.wechat-avatar { width: 52px; height: 52px; border-radius: 5px; object-fit: cover; }
+.wechat-contact-row {
+  height: 52px;
+  padding: 7px 16px;
+  gap: 20px;
+}
+.wechat-contact-row .wechat-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+}
+.wechat-chat-row > div { flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.wechat-chat-row strong { font-size: 18px; font-weight: 500; }
+.wechat-contact-name { display: block; height: 30px; max-width: 80px; object-fit: contain; object-position: left center; }
+
+.wechat-contact-tools {
+  background: #fff;
+  padding: 0 16px;
+}
+.wechat-contact-tools div { height: 52px; display: grid; grid-template-columns: 60px 1fr; align-items: center; border-bottom: 1px solid #eee; font-size: 17px; }
+.wechat-contact-tools strong { font-weight: 400; }
+.wechat-reference-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  object-position: center;
+}
+.wechat-contact-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  background: #fa9d23;
+}
+.wechat-contact-icon svg { width: 25px; height: 25px; color: #fff; }
+.wechat-contact-icon i {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  width: 10px;
+  height: 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #fa9d23;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+}
+.wechat-contact-icon.friend { position: relative; }
+.wechat-contact-icon.chat { background: #fa9d23; }
+.wechat-contact-icon.group { background: #08c05a; }
+.wechat-contact-icon.tag { background: #1989e9; }
+.wechat-contact-icon.official { background: #1989e9; font-size: 13px; }
+.wechat-contact-icon.service { background: #1989e9; }
+.wechat-contact-icon.enterprise { background: #1989e9; }
+.wechat-contact-section { height: 30px; padding: 7px 16px; color: #777; font-size: 13px; }
+.wechat-contact-row { background: #fff; }
+.wechat-enterprise-row { height: 52px; justify-content: flex-start; gap: 20px; padding: 7px 16px; background: #fff; }
+.wechat-enterprise-row strong { font-size: 17px; font-weight: 400; }
+.wechat-enterprise-row .wechat-reference-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.wechat-discover { background: #ededed; }
+.wechat-discover-list { padding-top: 8px; }
+.wechat-discover-list div,
+.wechat-profile-list div {
+  height: 58px;
+  display: grid;
+  grid-template-columns: 44px 1fr 24px;
+  align-items: center;
+  margin-bottom: 0;
+  padding: 0 14px;
+  background: #fff;
+  font-size: 18px;
+}
+.wechat-discover-list div:not(:last-child) { border-bottom: 1px solid #ededed; }
+.wechat-discover-icon {
+  font-family: Arial, sans-serif;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  text-align: center;
+  color: #e94d5d;
+}
+.wechat-discover-icon svg { width: 30px; height: 30px; }
+.wechat-discover-reference-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.wechat-discover-icon.channels { color: #ff9d00; font-size: 27px; }
+.wechat-discover-icon.live { color: #f34d4d; }
+.wechat-discover-icon.scan { color: #39a9e9; }
+.wechat-discover-icon.listen { color: #f05a76; }
+.wechat-discover-icon.look { color: #f0bd32; }
+.wechat-discover-icon.search { color: #ef4f67; }
+.wechat-discover-icon.nearby { color: #24aee8; }
+.wechat-discover-icon.games { color: #22a8ec; }
+.wechat-discover-icon.mini { color: #7d72e9; border: 2px solid currentColor; border-radius: 50%; font-size: 14px; }
+.wechat-discover-list b,
+.wechat-profile-list b { color: #aaa; font-size: 24px; font-weight: 300; }
+
+.wechat-profile { background: #ededed; }
+.wechat-profile-header { background: #fff; padding: 42px 16px 18px; margin-bottom: 8px; }
+.wechat-profile-main { display: grid; grid-template-columns: 64px 1fr 20px; align-items: center; gap: 14px; }
+.wechat-profile-main img { width: 64px; height: 64px; border-radius: 5px; object-fit: cover; }
+.wechat-profile-main div { display: flex; flex-direction: column; gap: 10px; }
+.wechat-profile-main strong { font-size: 24px; }
+.wechat-profile-main small { color: #777; font-size: 15px; }
+.wechat-profile-arrow { color: #aaa; font-size: 28px; }
+.wechat-profile-tools { height: 34px; display: flex; align-items: center; gap: 12px; margin-top: 16px; color: #777; }
+.wechat-profile-tools span:first-child { border: 1px solid #bbb; border-radius: 16px; padding: 3px 10px; }
+.wechat-profile-circle { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid #bbb; border-radius: 50%; }
+.wechat-profile-list div { height: 55px; grid-template-columns: 44px 1fr 24px; margin-bottom: 1px; }
+.wechat-profile-list .profile-icon { color: #4aa5e9; font-size: 22px; }
+.wechat-profile-list .profile-icon.favorite { color: #f3b438; }
+.wechat-profile-list .profile-icon.moments { color: #2aa8e8; }
+.wechat-profile-list .profile-icon.cards { color: #ef6d55; }
+.wechat-profile-list .profile-icon.stickers { color: #f4b400; }
+.wechat-profile-list .profile-icon.settings { color: #29a8e8; }
+.wechat-profile-list .profile-icon svg { width: 28px; height: 28px; }
+.wechat-profile-reference-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.wechat-tabbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  height: 68px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #ededed;
+  border-top: 1px solid #d8d8d8;
+}
+.wechat-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #111;
+  display: block;
+}
+.wechat-tab > span { display: block; width: 28px; height: 28px; position: relative; }
+.wechat-nav-svg { width: 34px; height: 34px; color: #111; }
+.wechat-tab.is-active .wechat-nav-svg { color: #07c160; }
+.wechat-tab.is-active .wechat-nav-svg:not(.wechat-nav-discover) { color: #07c160; }
+.wechat-tab small {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 14px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  text-align: center;
+}
+.wechat-tab.is-active { color: #07c160; }
+.wechat-tab img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+}
+.wechat-tab[data-wechat-tab="chats"] img {
+  width: 36px;
+  height: 34px;
+}
+.wechat-tab[data-wechat-tab="contacts"] img {
+  width: 42px;
+  height: 34px;
+}
+.wechat-tab[data-wechat-tab="discover"] img {
+  width: 42px;
+  height: 40px;
+  top: 5px;
+  transform: translateX(calc(-50% + 3px));
+}
+.wechat-tab[data-wechat-tab="profile"] img {
+  width: 34px;
+  height: 34px;
+  transform: translateX(-50%) scaleX(.92);
+}
+.tab-icon::before,
+.tab-icon::after { content: ""; position: absolute; box-sizing: border-box; }
+.chats-icon { border: 2px solid currentColor; border-radius: 50% 50% 45% 45%; }
+.chats-icon::after { display: none; }
+.contacts-icon { border: 2px solid currentColor; border-radius: 50% 50% 46% 46%; }
+.contacts-icon::before { width: 20px; height: 9px; left: 2px; bottom: 0; border: 2px solid currentColor; border-radius: 12px 12px 0 0; border-bottom: 0; }
+.discover-icon { border: 2px solid currentColor; border-radius: 50%; transform: rotate(-35deg); }
+.discover-icon::after { width: 7px; height: 12px; left: 9px; top: 6px; background: currentColor; clip-path: polygon(50% 0,100% 100%,0 100%); }
+.profile-icon-tab { border: 2px solid currentColor; border-radius: 50%; width: 20px !important; height: 20px !important; }
+.profile-icon-tab::after { width: 26px; height: 10px; left: -5px; bottom: -10px; border: 2px solid currentColor; border-bottom: 0; border-radius: 14px 14px 0 0; }
+
+.music-list {
+  position: absolute;
+  inset: 0 0 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 220, 181, .12), transparent 31%),
+    linear-gradient(180deg, #55453d 0 112px, #242424 112px 100%);
+}
+
+.music-back-button {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.music-back-button svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.music-header {
+  display: grid;
+  grid-template-columns: 54px 1fr 34px 34px;
+  align-items: center;
+  height: 112px;
+  padding: 26px 14px 8px 20px;
+}
+
+.music-play-all,
+.music-download,
+.music-order {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.music-play-all {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #e91d3a;
+}
+
+.music-play-all svg {
+  width: 31px;
+  height: 31px;
+  fill: #fff;
+}
+
+.music-heading {
+  align-self: end;
+  padding: 0 0 7px 14px;
+  min-width: 0;
+}
+
+.music-heading h1 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.music-heading p {
+  margin: 7px 0 0;
+  color: #c5c5c5;
+  font-size: 13px;
+}
+
+.music-download,
+.music-order {
+  align-self: end;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+}
+
+.music-download svg,
+.music-order svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.music-tracks {
+  height: calc(100% - 112px);
+  overflow: hidden;
+  background: #242424;
+  padding-top: 4px;
+}
+
+.music-track {
+  display: grid;
+  grid-template-columns: 58px 1fr 22px;
+  align-items: center;
+  width: 100%;
+  height: 68px;
+  padding: 6px 10px 6px 20px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+}
+
+.music-track img {
+  width: 58px;
+  height: 58px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.music-track.is-current {
+  background: rgba(255, 255, 255, .07);
+}
+
+.music-track.is-current .music-track-copy strong {
+  color: #ff5d72;
+}
+
+.music-track-copy {
+  display: block;
+  min-width: 0;
+  margin-left: 14px;
+}
+
+.music-track-copy strong,
+.music-track-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-track-copy strong {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.music-track-copy small {
+  margin-top: 5px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.music-more {
+  color: #aaa;
+  font-size: 22px;
+  text-align: right;
+  transform: rotate(90deg);
+}
+
+.music-screen .home-indicator {
+  z-index: 5;
+  background: #fff;
+}
+
+.recorder-screen .recorder-player-title p,
+.recorder-screen .recorder-item-copy > span {
+  display: none;
+}
+
+.recorder-screen .home-indicator {
+  z-index: 3;
+  background: #111;
+  touch-action: none;
+}
+
